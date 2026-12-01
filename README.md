@@ -4,7 +4,7 @@ AcadianGY is the R implementation of the Acadian variant of the Forest Vegetatio
 
 ## Production model
 
-The production model is version 12.5.1, maintained by Ben Rice on the `main` branch of https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface. `production/` holds byte copies of its two files, taken from commit f53216b3 (November 21, 2026). The official USDA build of FVS ships the earlier 12.5.0.
+The production model is version 12.5.1, maintained by Ben Rice on the `main` branch of https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface. `production/` holds its two files from commit f53216b3 (November 21, 2026) with the proposed 14.3 changes added. Each 14.3 change sits behind a switch in `runOps` that is off by default, and with every switch off the files reproduce f53216b3 projections exactly. The changes are listed in `CHANGELOG.md`. The official USDA build of FVS ships the earlier 12.5.0.
 
 FVS-ACD runs with three files: `AcadianGY.R`, `customRun_fvsRunAcadian.R`, and the FVS-NE shared library (`.dll` on Windows, `.so` on Linux). In R it also needs the `fvsOL` and `rFVS` packages, both built from the FVS interface repository. FVS loads the two R files from `fvsOL/inst/extdata/`, and the runner calls the model at FVS stop points to impute missing heights and crown ratios and to replace diameter growth, height growth, mortality, ingrowth, and optionally merchantable volume.
 
