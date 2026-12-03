@@ -1,0 +1,31 @@
+metric,arm,diff_vs_osm,lo95,hi95
+tot_cd,AGM 8.42,14.09,12.092,16.0
+tot_cd,FVS-ACD 12.5.2 production,10.644,8.259,13.251
+tot_cd,FVS-ACD 14.2 brms SDImax,8.451,6.49,10.625
+tot_cd,FVS-ACD 14.3 (19 Nov build) + SDImax cap,3.152,1.709,4.428
+tot_cd,FVS-ACD 14.3 + SDImax cap,9.954,8.749,11.139
+tot_cd,FVS-NE,28.432,24.541,32.124
+saw_mbf,AGM 8.42,4.073,3.361,4.811
+saw_mbf,FVS-ACD 12.5.2 production,2.935,2.114,3.808
+saw_mbf,FVS-ACD 14.2 brms SDImax,2.789,2.205,3.39
+saw_mbf,FVS-ACD 14.3 (19 Nov build) + SDImax cap,-0.718,-1.323,-0.157
+saw_mbf,FVS-ACD 14.3 + SDImax cap,0.597,0.101,1.133
+saw_mbf,FVS-NE,8.991,7.41,10.528
+val,AGM 8.42,493.722,416.6,572.852
+val,FVS-ACD 12.5.2 production,390.814,298.222,492.875
+val,FVS-ACD 14.2 brms SDImax,351.199,278.806,428.628
+val,FVS-ACD 14.3 (19 Nov build) + SDImax cap,6.576,-49.493,60.586
+val,FVS-ACD 14.3 + SDImax cap,223.33,176.76,271.835
+val,FVS-NE,986.794,838.571,1127.704
+co2e_tac,AGM 8.42,56.029,48.684,62.861
+co2e_tac,FVS-ACD 12.5.2 production,32.33,23.323,41.211
+co2e_tac,FVS-ACD 14.2 brms SDImax,29.282,21.194,37.869
+co2e_tac,FVS-ACD 14.3 (19 Nov build) + SDImax cap,19.956,14.139,26.205
+co2e_tac,FVS-ACD 14.3 + SDImax cap,35.232,29.371,41.132
+co2e_tac,FVS-NE,94.256,82.635,106.156
+agc_mgha,AGM 8.42,37.759,32.809,42.363
+agc_mgha,FVS-ACD 12.5.2 production,21.788,15.718,27.773
+agc_mgha,FVS-ACD 14.2 brms SDImax,19.734,14.283,25.521
+agc_mgha,FVS-ACD 14.3 (19 Nov build) + SDImax cap,13.449,9.529,17.66
+agc_mgha,FVS-ACD 14.3 + SDImax cap,23.744,19.794,27.72
+agc_mgha,FVS-NE,63.522,55.689,71.541

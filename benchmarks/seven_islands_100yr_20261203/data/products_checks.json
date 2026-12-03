@@ -1,0 +1,34 @@
+{
+ "plots_complete": {
+  "AGM 8.42": 524,
+  "FVS-ACD 12.5.2 production": 524,
+  "FVS-ACD 14.2 brms SDImax": 524,
+  "FVS-ACD 14.3 (19 Nov build) + SDImax cap": 524,
+  "FVS-ACD 14.3 + SDImax cap": 524,
+  "FVS-NE": 524,
+  "OSM 2.26.1": 524
+ },
+ "common_plots": 524,
+ "year0_tot_cd_mean_by_arm": {
+  "AGM 8.42": 22.103,
+  "FVS-ACD 12.5.2 production": 22.101,
+  "FVS-ACD 14.2 brms SDImax": 22.101,
+  "FVS-ACD 14.3 (19 Nov build) + SDImax cap": 22.101,
+  "FVS-ACD 14.3 + SDImax cap": 22.101,
+  "FVS-NE": 21.97,
+  "OSM 2.26.1": 22.073
+ },
+ "year0_agc_mean_by_arm": {
+  "AGM 8.42": 63.031,
+  "FVS-ACD 12.5.2 production": 62.976,
+  "FVS-ACD 14.2 brms SDImax": 62.976,
+  "FVS-ACD 14.3 (19 Nov build) + SDImax cap": 62.976,
+  "FVS-ACD 14.3 + SDImax cap": 62.976,
+  "FVS-NE": 67.985,
+  "OSM 2.26.1": 63.131
+ },
+ "shuffle_check": {
+  "val": true,
+  "co2e_tac": true
+ }
+}
