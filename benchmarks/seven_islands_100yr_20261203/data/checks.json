@@ -1,0 +1,36 @@
+{
+ "plots_complete": {
+  "ACD v12.11.1": 525,
+  "ACD v13.1 base": 525,
+  "ACD v14.0.4 L2": 525,
+  "ACD v14.1 L2L": 525,
+  "AGM 8.42": 525,
+  "FVS-ACD 12.5.2 + ingrowth": 525,
+  "FVS-ACD 12.5.2 production": 525,
+  "FVS-ACD 14.2 brms SDImax": 525,
+  "FVS-ACD 14.3 (19 Nov build) + SDImax cap": 525,
+  "FVS-ACD 14.3 (19 Nov build), no cap": 525,
+  "FVS-ACD 14.3 + SDImax cap": 525,
+  "FVS-ACD native": 525,
+  "FVS-NE": 525,
+  "OSM 2.26.1": 525
+ },
+ "common_plots": 525,
+ "common_stands": 117,
+ "year0_ba_max_abs_diff_vs_FVS-NE": {
+  "ACD v12.11.1": 0.0,
+  "ACD v13.1 base": 0.0,
+  "ACD v14.0.4 L2": 0.0,
+  "ACD v14.1 L2L": 0.0,
+  "AGM 8.42": 0.513,
+  "FVS-ACD 12.5.2 + ingrowth": 2.298,
+  "FVS-ACD 12.5.2 production": 2.298,
+  "FVS-ACD 14.2 brms SDImax": 2.298,
+  "FVS-ACD 14.3 (19 Nov build) + SDImax cap": 2.298,
+  "FVS-ACD 14.3 (19 Nov build), no cap": 2.298,
+  "FVS-ACD 14.3 + SDImax cap": 2.298,
+  "FVS-ACD native": 0.0,
+  "FVS-NE": 0.0,
+  "OSM 2.26.1": 0.001
+ }
+}

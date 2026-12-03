@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: Cite the concept DOI of this Zenodo record (DOI added after the record is minted).
+title: Seven Islands 100-year growth model benchmark
+authors:
+  - family-names: Weiskittel
+    given-names: Aaron R.
+    orcid: https://orcid.org/0000-0003-2534-4478
+    affiliation: University of Maine, Center for Research on Sustainable Forests
+license: CC-BY-4.0
+date-released: 2026-12-03

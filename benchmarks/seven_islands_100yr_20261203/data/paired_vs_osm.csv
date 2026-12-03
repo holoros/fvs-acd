@@ -1,0 +1,14 @@
+arm,diff_vs_osm,lo95,hi95
+ACD v12.11.1,-32.44,-38.58,-26.47
+ACD v13.1 base,-26.52,-32.58,-20.41
+ACD v14.0.4 L2,-63.27,-68.06,-58.78
+ACD v14.1 L2L,-57.44,-62.44,-52.74
+AGM 8.42,48.95,41.48,56.01
+FVS-ACD 12.5.2 + ingrowth,-36.61,-42.24,-30.43
+FVS-ACD 12.5.2 production,-1.23,-8.55,6.54
+FVS-ACD 14.2 brms SDImax,0.63,-5.56,7.22
+FVS-ACD 14.3 (19 Nov build) + SDImax cap,6.49,1.42,11.37
+"FVS-ACD 14.3 (19 Nov build), no cap",8.29,3.1,13.08
+FVS-ACD 14.3 + SDImax cap,2.08,-2.15,6.16
+FVS-ACD native,58.47,48.23,68.59
+FVS-NE,58.17,47.4,68.68
