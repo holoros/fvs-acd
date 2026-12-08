@@ -24,6 +24,10 @@ Research versions from 12.11 to 14.1 (September 24, 2026) tested new mortality, 
 | `CHANGELOG.md` | releases with file checksums, and where to find each |
 | `CITATION.cff` | citation record |
 
+## Data products
+
+A cross-fitted 30 m site index map for the Acadian region is deposited at https://doi.org/10.5281/zenodo.24972641 and listed in `CHANGELOG.md`. It is not a model component and is not needed to run production FVS-ACD.
+
 ## Data policy
 
 FIA true plot coordinates, tree lists keyed to plots, and proprietary industry inventories are never committed.

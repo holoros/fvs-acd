@@ -24,6 +24,12 @@ These ran in R outside FVS and are not production code. Retrieve a file with `gi
 
 In a benchmark of October 16, 2026 across 19 sets of remeasured plots, 14.1 had the smallest ten year error of the versions compared, a median absolute biomass bias of 3.8% against 9.6% for a 13.1 configuration. It also overpredicted growth after heavy harvests and lost biomass in most unmanaged stands over 200 year projections, so none of it has moved into production. Studies after 14.1 tested changes to height growth in Quebec, ingrowth, survival in Nova Scotia, and the thinning response, and none was adopted. The reports are in Zenodo version 1.10.0 (https://doi.org/10.5281/zenodo.23670727).
 
+## Data products
+
+| Product | Date | Contents | Record |
+|:--|:--|:--|:--|
+| Cross-fitted site index map, version 1.0.0 | December 8, 2026 | 30 m raster of predicted site index (dominant tree height at base age 50, in metres) for the Acadian region, three GeoTIFF strips, with the code and the aggregate tables from the location recovery test. Each cell is predicted by a random forest that did not see the 1 degree block containing that cell. Restricted plot locations are not included, and there is no accuracy assessment against independent site index measurements. | https://doi.org/10.5281/zenodo.24972641 |
+
 ## Repository changes
 
 November 3, 2026. `main` now holds only the production model, its documentation, and these notes. The 14.1 research files moved to tag `research-14.1`. `CLAUDE.md` collects Ben Rice's rules for AI assistants.
