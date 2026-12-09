@@ -28,7 +28,7 @@ In a benchmark of October 16, 2026 across 19 sets of remeasured plots, 14.1 had 
 
 Version 14.4 adds five optional components to the final 14.3 research build, each behind its own switch: a beech mortality adjustment, mortality by hardwood class, mortality after harvest, beech resprouting, and a refitted ingrowth model (ingrowth means trees that grow past the minimum measured diameter). It is not production code and nothing here has been proposed for the production files.
 
-Long projection test. 525 plots in 117 stands on Seven Islands Land Company ownership were projected 100 years through the Forest Vegetation Simulator (the plot set is described in `benchmarks/`, https://github.com/holoros/fvs-acd/tree/main/benchmarks). Relative density is the stand density index, computed from quadratic mean diameter and stem count, divided by the maximum for the plot; a value above 1.0 means the projection holds more stocking than the stand type is expected to carry. 135 plots already start above 1.0.
+Long projection test (provisional). These runs used a height growth equation that was tested for 14.3 but not adopted. The test is being rerun on the equation 14.3 uses, and the numbers below will be replaced. 525 plots in 117 stands on Seven Islands Land Company ownership were projected 100 years through the Forest Vegetation Simulator (the plot set is described in `benchmarks/`, https://github.com/holoros/fvs-acd/tree/main/benchmarks). Relative density is the stand density index, computed from quadratic mean diameter and stem count, divided by the maximum for the plot; a value above 1.0 means the projection holds more stocking than the stand type is expected to carry. 135 plots already start above 1.0.
 
 | Build | Plots above relative density 1.0 at year 100 | Basal area at year 100 (m² ha⁻¹) |
 |:--|:-:|:-:|
@@ -39,7 +39,7 @@ Long projection test. 525 plots in 117 stands on Seven Islands Land Company owne
 
 The refitted ingrowth model raises the share of overstocked plots by 6.7 percentage points over the existing one (95% interval 4.5 to 8.9, from resampling stands), by adding small stems to plots that were already close to the limit, so its switch stays off by default. With the existing ingrowth model, 14.4 does not differ from 14.3 on this measure (difference of 1.0 point, interval −4.0 to 2.0). An independent recomputation reproduced every number in the table.
 
-Limits. The 14.3 runs on these plots predate the final 14.3 height growth equation, so the two versions differ in more than the 14.4 components. Among the 135 plots that start above 1.0, 14.4 keeps more of them above 1.0 at year 100 than 14.3 does (26.7% against 20.0%). The plots share only five distinct maximum density values. The test of ten year basal area growth on remeasured plots is being rerun on the final height equation and is not reported yet.
+Limits. The 14.4 and 14.3 runs in the table use different height growth equations, so the two versions differ in more than the 14.4 components. Among the 135 plots that start above 1.0, 14.4 keeps more of them above 1.0 at year 100 than 14.3 does (26.7% against 20.0%). The plots share only five distinct maximum density values. On 736 remeasured plots in Maine ecological reserves that were not used in any fit, 14.4 and 14.3 have the same error in net basal area change (difference of 0.07%, interval −0.05 to 0.21), and both predict about a third or less of the observed change; the inputs lack trees under 10 cm, so recruitment is missing from the projections.
 
 ## Data products
 
