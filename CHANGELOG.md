@@ -11,6 +11,22 @@
 
 Ben Rice's notes at the top of `production/AcadianGY.R` list the changes back to 12.3.0.
 
+## 14.4 (development; the three new mortality components are on by default), December 10, 2026
+
+Base: the 14.3 branch, https://github.com/holoros/fvs-acd/tree/production/14.3-f53216b. The 14.3 switches stay off by default, and the 14.4 multipliers act only when `use.treemort.v143` is TRUE, so a run with the 14.3 switches off is identical to the base.
+
+**What changed.** Three multipliers on the annual tree mortality hazard of 14.3 (a multiplier of 1 leaves the hazard unchanged), each behind an `ops` switch that defaults to TRUE: `use.mort.harvest.v144` (after harvest, by jurisdiction, years since cut 0 to 20 and removal class: up to 21.7, up to 58, above 58 percent of basal area, or unknown), `use.mort.hwclass.v144` (hardwood form and risk class by species group, from the FVS special code 10*form+risk, centred so that 1 is about the mean class effect), and `use.mort.beech.v144` (beech by DBH, Maine curve or pooled curve). New functions `harvest_hazard_v144()`, `hwclass_hazard_v144()` and `beech_hazard_v144()`; `calc_mortality()` takes the three switches and `juris`. `customRun_fvsRunAcadian.R` reads `uiAcadianMortHarvestV144`, `uiAcadianMortHwclassV144`, `uiAcadianMortBeechV144` and sets `thin.year` when the post-harvest multiplier is on, not only when the 14.3 thinning modifier is. The interface commit adds the 14.3 and 14.4 fields, header notes and version tag.
+
+**Jurisdiction.** The runner passes stand region 'ME' to every stand, so the development runs always used the Maine tables. Production takes the jurisdiction from `uiAcadianJURIS`, falling back to the region when it is blank. Outside Maine this has unit tests only, no projection test against held-out stands.
+
+**Why.** Held-out stands after harvest, hardwood stands with poor form or risk class, and beech showed mortality patterns that the 14.3 hazard did not capture.
+
+**Tried since 14.3.** A diameter growth modifier by hardwood class failed its overcorrection rule in three rounds, so class acts on mortality only. A refitted ingrowth model (`use.ingrowth.v144`) and beech resprouting are not carried: with refitted ingrowth, plots above relative density 1.0 at year 100 rise from 12.8 to 20.6 percent and the Bakuzis self-thinning share falls from 53.1 to 39.1 percent. A height equation variant (H4e) failed its basal area rule; 14.3 keeps H4d.
+
+**Validation.** Tables and functions match the validated development build on 365 unit cases. Runs through `customRun_fvsRunAcadian.R` inside FVS on 52 stands (two sets of 20 and 32) give zero differing tables for: switches off versus the 12.5.1 base, 14.3 on with 14.4 off versus the 14.3 production runs, 14.4 on versus the validated development runs, the equations-only files, and the interface file defaults. Seven Islands, 525 plots over 100 years: plots above relative density 1.0 at year 100 are 11.4 percent for 14.3 and 12.8 percent for 14.4 (difference 1.3 points, 95% interval 0.2 to 2.7), basal area 35.8 m² ha⁻¹ for both. A 25 stand Bakuzis matrix (Leary 1997, https://doi.org/10.1016/S0304-3800(96)01935-7) gives the same height and volume site ordering as 14.3. On 736 Maine reserve plots not used in any fit, net basal area change error differs from 14.3 by 0.07 percent (interval -0.05 to 0.21). Hardwood class centring out of fold: FIA 1.022, QC 0.999, PEF 0.901.
+
+**Left.** Held-out projection test of the jurisdiction tables outside Maine. PEF hardwood class recentring. Mortality in the reserve plots is under-predicted by about 30 percent and all builds predict a third or less of observed basal area change (no trees under 10 cm, so recruitment is missing). The plots share five distinct maximum density values. Ingrowth form with a relative density shut-off is not built.
+
 ## 14.3 (development; all new components off by default), November 30, 2026
 
 Base: Midgard `main` commit [f53216b](https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface/commit/f53216b3aeec6f699b2a7896e424e88536f776d6) (12.5.1, November 21 revision), files in [`fvsOL/inst/extdata/`](https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface/tree/main/fvsOL/inst/extdata). Two commits: equations and switches, then coefficient tables.
