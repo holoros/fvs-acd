@@ -26,7 +26,7 @@ In a benchmark of October 16, 2026 across 19 sets of remeasured plots, 14.1 had 
 
 ### 14.4, in development (status December 10, 2026)
 
-Version 14.4 adds five optional components to the final 14.3 research build, each behind its own switch: a beech mortality adjustment, mortality by hardwood class, mortality after harvest, beech resprouting, and a refitted ingrowth model (ingrowth means trees that grow past the minimum measured diameter). It is not production code and nothing here has been proposed for the production files.
+Version 14.4 adds five optional components to the final 14.3 research build, each behind its own switch: a beech mortality adjustment, mortality by hardwood class, mortality after harvest, beech resprouting, and a refitted ingrowth model (ingrowth means trees that grow past the minimum measured diameter). The three mortality components were later carried into the production files and are on the review branch https://github.com/holoros/fvs-acd/tree/production/14.4 (changelog entry there); refitted ingrowth and beech resprouting were not carried.
 
 Long projection test. 525 plots in 117 stands on Seven Islands Land Company ownership were projected 100 years through the Forest Vegetation Simulator (the plot set is described in `benchmarks/`, https://github.com/holoros/fvs-acd/tree/main/benchmarks), with the cap on maximum stand density switched on and the height growth equation that 14.3 uses. Relative density is the stand density index, computed from quadratic mean diameter and stem count, divided by the maximum for the plot; a value above 1.0 means the projection holds more stocking than the stand type is expected to carry. 135 plots already start above 1.0.
 
