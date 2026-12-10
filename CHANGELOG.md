@@ -24,22 +24,30 @@ These ran in R outside FVS and are not production code. Retrieve a file with `gi
 
 In a benchmark of October 16, 2026 across 19 sets of remeasured plots, 14.1 had the smallest ten year error of the versions compared, a median absolute biomass bias of 3.8% against 9.6% for a 13.1 configuration. It also overpredicted growth after heavy harvests and lost biomass in most unmanaged stands over 200 year projections, so none of it has moved into production. Studies after 14.1 tested changes to height growth in Quebec, ingrowth, survival in Nova Scotia, and the thinning response, and none was adopted. The reports are in Zenodo version 1.10.0 (https://doi.org/10.5281/zenodo.23670727).
 
-### 14.4, in development (status December 9, 2026)
+### 14.4, in development (status December 10, 2026)
 
 Version 14.4 adds five optional components to the final 14.3 research build, each behind its own switch: a beech mortality adjustment, mortality by hardwood class, mortality after harvest, beech resprouting, and a refitted ingrowth model (ingrowth means trees that grow past the minimum measured diameter). It is not production code and nothing here has been proposed for the production files.
 
-Long projection test (provisional). These runs used a height growth equation that was tested for 14.3 but not adopted. The test is being rerun on the equation 14.3 uses, and the numbers below will be replaced. 525 plots in 117 stands on Seven Islands Land Company ownership were projected 100 years through the Forest Vegetation Simulator (the plot set is described in `benchmarks/`, https://github.com/holoros/fvs-acd/tree/main/benchmarks). Relative density is the stand density index, computed from quadratic mean diameter and stem count, divided by the maximum for the plot; a value above 1.0 means the projection holds more stocking than the stand type is expected to carry. 135 plots already start above 1.0.
+Long projection test. 525 plots in 117 stands on Seven Islands Land Company ownership were projected 100 years through the Forest Vegetation Simulator (the plot set is described in `benchmarks/`, https://github.com/holoros/fvs-acd/tree/main/benchmarks), with the cap on maximum stand density switched on and the height growth equation that 14.3 uses. Relative density is the stand density index, computed from quadratic mean diameter and stem count, divided by the maximum for the plot; a value above 1.0 means the projection holds more stocking than the stand type is expected to carry. 135 plots already start above 1.0.
 
 | Build | Plots above relative density 1.0 at year 100 | Basal area at year 100 (m² ha⁻¹) |
 |:--|:-:|:-:|
-| 14.4 with the existing ingrowth model | 14.7% | 35.7 |
-| 14.4 with the refitted ingrowth model | 21.3% | 34.2 |
-| 14.3 without a cap on maximum stand density | 15.6% | 37.2 |
-| 14.3 with a cap on maximum stand density | 15.0% | 36.8 |
+| 14.3 | 11.4% | 35.8 |
+| 14.4 with the existing ingrowth model | 12.8% | 35.8 |
+| 14.4 with the refitted ingrowth model | 20.6% | 34.2 |
 
-The refitted ingrowth model raises the share of overstocked plots by 6.7 percentage points over the existing one (95% interval 4.5 to 8.9, from resampling stands), by adding small stems to plots that were already close to the limit, so its switch stays off by default. With the existing ingrowth model, 14.4 does not differ from 14.3 on this measure (difference of 1.0 point, interval −4.0 to 2.0). An independent recomputation reproduced every number in the table.
+With the existing ingrowth model, 14.4 is close to 14.3: the share of overstocked plots is 1.3 percentage points higher (95% interval 0.2 to 2.7, from resampling stands) and basal area is the same. The refitted ingrowth model raises the share by 7.8 points over the existing one (interval 5.4 to 10.2), so its switch stays off by default.
 
-Limits. The 14.4 and 14.3 runs in the table use different height growth equations, so the two versions differ in more than the 14.4 components. Among the 135 plots that start above 1.0, 14.4 keeps more of them above 1.0 at year 100 than 14.3 does (26.7% against 20.0%). The plots share only five distinct maximum density values. On 736 remeasured plots in Maine ecological reserves that were not used in any fit, 14.4 and 14.3 have the same error in net basal area change (difference of 0.07%, interval −0.05 to 0.21), and both predict about a third or less of the observed change; the inputs lack trees under 10 cm, so recruitment is missing from the projections.
+Check against expected stand behavior. 25 stands at three levels of site quality were projected 100 years and scored against relationships that hold in real stands (the method is the modified Bakuzis matrix of Leary 1997, https://doi.org/10.1016/S0304-3800(96)01908-0).
+
+| Relationship | 14.3 | 14.4, existing ingrowth | 14.4, refitted ingrowth |
+|:--|:-:|:-:|:-:|
+| Better sites are taller at every age | 100% | 100% | 100% |
+| Better sites hold more volume at every age | 100% | 100% | 96% |
+| Stem numbers fall along the expected self-thinning slope | 56.2% | 53.1% | 39.1% |
+| Stands above relative density 1.0 | 16% | 16% | 28% |
+
+Limits. The plots share only five distinct maximum density values. On 736 remeasured plots in Maine ecological reserves that were not used in any fit, 14.4 and 14.3 have the same error in net basal area change (difference of 0.07%, interval −0.05 to 0.21), and both predict about a third or less of the observed change; the inputs lack trees under 10 cm, so recruitment is missing from the projections. A first run of these tests on a height growth equation that 14.3 did not adopt gave the same ranking of the three builds.
 
 ## Data products
 
