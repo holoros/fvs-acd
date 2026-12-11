@@ -14,3 +14,7 @@ Outputs: `li_taper_variance_components_DRAFT.csv` (25 species). Hardwood refits 
 
 Stress tests. Refitting red spruce and white spruce with a CAR1 start of 0.2 (`fit_RS_c02.R`, `fit_WS_c02.R`) returned the same fixed effects and a CAR1 phi of 0, so those solutions do not depend on the start. Refitting balsam fir with another jitter seed (`fit_BF_seed3.R`) kept the random effect variances and moved the residual variance from 1.51 to 1.37 and phi from 0.21 to 0.10 (fixed effects median difference 1.4 percent); a second seed failed with NaN. Residual variance and CAR1 phi are therefore sensitive to the jitter draw at roughly the 10 percent level. Loc level correlations at or near plus or minus 1 (for example black spruce, red spruce, jack pine and several hardwoods) sit on the boundary, with only 7 to 17 Loc groups, and should not be interpreted.
 
+
+## Fixed effect variance-covariance matrices
+
+`li_taper_fixef_vcov_DRAFT.csv` holds the estimated variance-covariance matrix of the fixed effects for each of the 25 refits (long format: species, parameter pair, covariance, estimate), written by `extract_fixef_vcov.R` from the saved nlme fits. Every matrix is symmetric with a positive diagonal. The variance components table gains two columns, `cov_a0_b3_Loc` and `cov_a0_b3_Tree`, computed from the reported correlations and variances. Values inherit the caveats above: conifer fixed effects differ from the published 2012 set, and tamarack is fitted on outside bark diameter.
