@@ -36,7 +36,7 @@ Long projection test. 525 plots in 117 stands on Seven Islands Land Company owne
 | 14.4 with the existing ingrowth model | 12.8% | 35.8 |
 | 14.4 with the refitted ingrowth model | 20.6% | 34.2 |
 
-With the existing ingrowth model, 14.4 is close to 14.3: the share of overstocked plots is 1.3 percentage points higher (95% interval 0.2 to 2.7, from resampling stands) and basal area is the same. The refitted ingrowth model raises the share by 7.8 points over the existing one (interval 5.4 to 10.2), so its switch stays off by default.
+With the existing ingrowth model, 14.4 is close to 14.3: the share of overstocked plots is 1.3 percentage points higher (95% interval 0.2 to 2.7, from resampling stands) and basal area is the same. The refitted ingrowth model raises the share by 7.8 points over the existing one (interval 5.4 to 10.2), so its switch stays off by default. A relative density shut-off for the refitted ingrowth was tested and not built: in 87,284 measured intervals ingrowth declines smoothly with relative density and never stops, and the refitted model already matches it (predicted over observed 0.99 to 1.03 from relative density 0.5 to 1.2). Details are in the changelog entry on https://github.com/holoros/fvs-acd/tree/production/14.4.
 
 Check against expected stand behavior. 25 stands at three levels of site quality were projected 100 years and scored against relationships that hold in real stands (the method is the modified Bakuzis matrix of Leary 1997, https://doi.org/10.1016/S0304-3800(96)01935-7).
 
