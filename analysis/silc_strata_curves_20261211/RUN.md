@@ -22,3 +22,11 @@ ESI extraction stress test: nearest cell, bilinear, 3x3 and 5x5 focal means and 
 06_ne525.py gains the arm ne_bamsplit (BAMAX 0.45 x stratum SDImax per acre for strata codes starting with H, 0.40 for all others); 07_ne_assess.py labels it. Year-100 mean basal area 155.65 ft2 ac-1; strata trajectory RMSE 15.6 vs FVS-ACD 14.4 and 24.7 vs OSM (single caps: 0.40 gives 17.5 and 25.2, 0.45 gives 19.5 and 22.3). The split is tuned toward 14.4 and OSM model output (F16 harness), so fits are in-sample; the 73 CFI pairs cannot separate the arms. C4B-N (8 plots) remains the worst stratum for every cap.
 15_deck_data.py builds stratum curves with 95% stand-cluster bootstrap intervals (400 resamples, seed 20261212) for OSM, AGM, FVS-NE default, FVS-NE split, 12.5.2 and 14.4. 16_heat_data.py builds the BAMAX by stratum RMSE table. 17_deck_figs.R renders deck figures D1 to D8 (house register, m2 ha-1 and m3 ha-1).
 Outputs stay on firebreather or in the local deliverables folder; no data are in this repository. Zenodo: not applicable, exploratory. ESI units confirmed as metres (Aaron, 12 Dec 2026).
+
+## Round 4 (12 Dec 2026): OSM and AGM in deck figures, gate fixes
+
+- `17_deck_figs.R` (server name `22_deck_figs.R`, md5 b4d978cb9ce2bab3fe78216714c11ca6) now draws OSM 2.26.1 and AGM 8.42 in D1 (basal area), D4 (year-100 spread) and D5 (reference bars, RMSE vs 14.4 of 3.7 and 12.9 m² ha⁻¹), and adds D9 (basal area periodic annual increment, five arms). OSM and AGM report no volume, so D2 and D3 stay FVS only.
+- Year-100 plot-mean basal area (ft² ac⁻¹, 525 plots): OSM 153.71, AGM 202.66, FVS-NE default 211.05, FVS-NE split 155.65, FVS-ACD 12.5.2 152.48, FVS-ACD 14.4 155.81. Stratum-trajectory RMSE (ft² ac⁻¹, 13 strata × 21 steps): OSM vs 14.4 15.95, AGM vs 14.4 56.4, AGM vs OSM 46.5. Recomputed from `out/deck_curves.csv`.
+- Exports at 300 dpi; D2, D5 and D7 are exported at the 9.43 × 5.3 in split-slide size so type holds the 9 pt floor when placed.
+- Wall time about 50 s per render through fbq, 1 thread.
+- Zenodo: not applicable, exploratory deck figures.
