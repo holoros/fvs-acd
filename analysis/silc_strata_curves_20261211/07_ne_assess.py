@@ -4,7 +4,7 @@ H=Path.home(); R=H/"restricted/silc_agmbench_gapfill_20261117"; S=H/"restricted/
 PL=pd.read_csv(R/"plots.csv").set_index("PLOT_ID"); K=pd.read_csv(R/"key_start.csv",dtype={"stand_id":str}).set_index("plot_id")
 SB=pd.read_csv(R/"silc_sdib.csv"); SB["plot_id"]=SB.sid.str[1:].astype(int); smx=SB.set_index("plot_id").sdimax/2.471054
 LAB={'ne_base':'FVS-NE default','ne_si090':'FVS-NE SI x0.9','ne_si110':'FVS-NE SI x1.1','ne_sdi060':'FVS-NE SDImax x0.6','ne_sdi070':'FVS-NE SDImax x0.7','ne_sdi080':'FVS-NE SDImax x0.8','ne_sdi090':'FVS-NE SDImax x0.9','ne_sdi100':'FVS-NE brms SDImax','ne_sdi120':'FVS-NE SDImax x1.2',
- 'ne_sdi100_m15':'FVS-NE brms SDImax + mort x1.5','ne_sdi100_b09':'FVS-NE brms SDImax + BAI x0.9','ne_sdi100_b09_m15':'FVS-NE brms SDImax + BAI x0.9 + mort x1.5','ne_sdi100_m20':'FVS-NE brms SDImax + mort x2','ne_bam030':'FVS-NE BAMAX 0.30 SDImax','ne_bam035':'FVS-NE BAMAX 0.35 SDImax','ne_bam040':'FVS-NE BAMAX 0.40 SDImax','ne_bam045':'FVS-NE BAMAX 0.45 SDImax'}
+ 'ne_sdi100_m15':'FVS-NE brms SDImax + mort x1.5','ne_sdi100_b09':'FVS-NE brms SDImax + BAI x0.9','ne_sdi100_b09_m15':'FVS-NE brms SDImax + BAI x0.9 + mort x1.5','ne_sdi100_m20':'FVS-NE brms SDImax + mort x2','ne_bam030':'FVS-NE BAMAX 0.30 SDImax','ne_bam035':'FVS-NE BAMAX 0.35 SDImax','ne_bam040':'FVS-NE BAMAX 0.40 SDImax','ne_bam045':'FVS-NE BAMAX 0.45 SDImax','ne_bamsplit':'FVS-NE BAMAX hardwood 0.45, other 0.40'}
 fr=[]
 for k,l in LAB.items():
     f=N/f"{k}.csv"
