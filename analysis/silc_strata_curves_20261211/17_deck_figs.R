@@ -68,7 +68,7 @@ sv(p6,"D6_sens144.png")
 sd <- fread("~/jobs/silc_sdimax_esi_20261212/out/sdimax_esi_by_strata.csv"); 
 sd <- sd[stratum!="All"]; sd[,stratum:=factor(stratum,levels=sd[order(brms_sdimax_ha_mean),stratum])]
 pa <- ggplot(sd,aes(brms_sdimax_ha_mean,stratum)) + geom_segment(aes(x=min(brms_sdimax_ha_mean)-50,xend=brms_sdimax_ha_mean,yend=stratum),colour="#d9e2dc") + geom_point(size=4,colour=G) +
-  scale_y_discrete(labels=function(x) paste0(x," (n=",sd$n_plots[match(x,sd$stratum)],")")) + labs(x=expression(Maximum~SDI~(trees~ha^-1)),y=NULL) + theme_wl(14)
+  scale_y_discrete(labels=function(x) paste0(x," (n=",sd$n_plots[match(x,sd$stratum)],")")) + labs(x=expression(Maximum~SDI~(stems~ha^-1)),y=NULL) + theme_wl(14)
 sd[,esi_se:=esi_sd/sqrt(n_esi)]
 pb <- ggplot(sd,aes(esi_mean,stratum)) + geom_pointrange(aes(xmin=esi_mean-1.96*esi_se,xmax=esi_mean+1.96*esi_se),colour="#3b8bc2",size=.6,linewidth=1) +
   scale_y_discrete(labels=NULL) + labs(x="Environmental site index (m)",y=NULL) + theme_wl(14)

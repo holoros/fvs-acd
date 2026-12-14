@@ -30,3 +30,11 @@ Outputs stay on firebreather or in the local deliverables folder; no data are in
 - Exports at 300 dpi; D2, D5 and D7 are exported at the 9.43 × 5.3 in split-slide size so type holds the 9 pt floor when placed.
 - Wall time about 50 s per render through fbq, 1 thread.
 - Zenodo: not applicable, exploratory deck figures.
+
+## Round 5 (13 and 14 Dec 2026): forest-type figures for the deck rebuild and last-remeasurement table
+
+- `18_group_data.py` (server `23_group_data.py`) repeats the stand-cluster bootstrap (400 resamples, seed 20261212) after grouping the 13 strata into forest types: Hardwood (H) 344 plots, Spruce (S) 136, Spruce-hardwood (SH) 30, Cedar and OS (C, OS) 15, plus All (525 plots, 117 stands). Output `out/deck_curves_group.csv`.
+- `19_deck_figs_v2.R` (server `24_deck_figs_v2.R`) renders the 4-panel main-slide figures, cover and closer curves, setup, tradeoff, hand-off, calibration, SDImax and ESI, and sensitivity figures at placed size with 16 to 18 pt type. Year-100 plot-mean basal area for all 525 plots: OSM 35.29, AGM 46.52, FVS-NE default 48.45, FVS-NE calibrated 35.73, FVS-ACD 14.4 35.77 m² ha⁻¹. Calibration lever and tradeoff RMSE values reuse `07_ne_assess.py` results, in-sample.
+- `17_deck_figs.R` axis label for maximum SDI changed from trees ha⁻¹ to stems ha⁻¹.
+- `20_last_remeas.py` writes stratum means and SDs of the 14.4 year 0 state (basal area, stems, QMD, top height, volume) and the range of measurement years, aggregates only, for a request from Bruce Carroll (14 Dec 2026). The all-plots basal area mean is 29.10 m² ha⁻¹. Output md5 of the csv 2d69aee2d14cdd7759d13fc9c1e90119.
+- Host ifm-kershaw, R 4.5.1, Python 3, through fbq with 1 thread, about 50 s per figure render. Plot-level data stay in ~/restricted. Zenodo: not applicable, exploratory.
