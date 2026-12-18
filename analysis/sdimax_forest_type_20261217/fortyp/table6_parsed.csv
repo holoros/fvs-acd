@@ -1,0 +1,138 @@
+local,nat_grp,name
+101,100,Jack pine
+102,100,Red pine
+103,100,Eastern White pine
+104,100,White pine-hemlock
+105,100,Eastern Hemlock
+121,120,Balsam fir
+122,120,White spruce
+123,120,Red spruce
+124,120,Red spruce-balsam fir
+125,120,Black spruce
+126,120,Tamarack
+127,120,Northern white cedar
+141,140,Longleaf pine
+142,140,Slash pine
+161,160,Loblolly pine
+162,160,Shortleaf pine
+163,160,Virginia pine
+164,160,Sand pine
+165,160,Table-mountain pine
+166,160,Pond pine
+167,160,Pitch pine
+168,160,Spruce pine
+181,180,Eastern redcedar
+182,180,Rocky mountain juniper
+183,180,Western Juniper
+184,180,Juniper-woodland
+185,180,Pinyon-juniper woodland
+201,200,Douglas fir
+202,200,Port orford cedar
+221,220,Ponderosa pine
+222,220,Incense cedar
+223,220,Jeffry-Coulter-bigcone douglas fir
+224,220,Sugar pine
+241,240,Western white pine
+261,260,White fir
+262,260,Red fir
+263,260,Noble fir
+264,260,Pacific silver fir
+265,260,Engelmann spruce
+266,260,Engelmann spruce-subalpine fir
+267,260,Grand fir
+268,260,Subalpine fir
+269,260,Blue spruce
+270,260,Mountain hemlock
+271,260,Alaska yellow cedar
+281,280,Lodgepole pine
+301,300,Western hemlock
+304,300,Western redcedar
+305,300,Sitka spruce
+321,320,Western larch
+341,340,Redwood
+342,340,Giant Sequoia
+361,360,Knobcone pine
+362,360,Southwest white pine
+363,360,Bishop pine
+364,360,Monterey pine
+365,360,Foxtail-Bristlecone pine
+366,360,Limber pine
+367,360,Whitebark pine
+368,360,Misc. Western softwoods
+371,370,California mixed conifer
+381,380,Scotch pine
+383,380,Other exotic softwoods
+401,400,White pine-red oak-white ash
+402,400,Eastern redcedar-hardwood
+403,400,Longleaf pine-oak
+404,400,Shortleaf pine-oak
+405,400,Virginia pine-southern red oak
+406,400,Loblolly pine-hardwood
+407,400,Slash pine-hardwood
+409,400,Other pine-hardwood
+501,500,Post-blackjack oak
+502,500,Chestnut oak
+503,500,White oak-red oak-hickory
+504,500,White oak
+505,500,Northern red oak
+506,500,Yellow poplar-white oak-red oak
+507,500,Sassafras-persimmon
+508,500,Sweetgum-Yellow poplar
+509,500,Bur oak
+510,500,Scarlet oak
+511,500,Yellow poplar
+512,500,Black walnut
+513,500,Black locust
+514,500,Southern scrub oak
+515,500,Chestnut-black-scarlet oak
+519,500,Red maple-oak
+520,500,Mixed upland hardwoods
+601,600,Swamp chestnut-cherrybark oak
+602,600,Sweetgum-Nuttall-willow oak
+605,600,Overcup oak-water hickery
+606,600,Atlantic white-cedar
+607,600,Bald cypress-water tupelo
+608,600,Sweetbay-swamp tupelo-red maple
+701,700,Black ash-American elm-red maple
+702,700,River birch-sycamore
+703,700,Cottonwood
+704,700,Willow
+705,700,Sycamore-pecan-American elm
+706,700,Sugarberry-hackberry-elm-green ash
+707,700,Silver maple-American elm
+708,700,Red maple-lowland
+709,700,Cottonwood-willow
+722,700,Oregan ash
+801,800,Sugar maple-beech-Yellow birch
+802,800,Black cherry
+803,800,Cherry-ash-yellow poplar
+805,800,Hard maple-basswood
+807,800,Elm-ash-locust
+809,800,Red maple-upland
+901,900,Aspen
+902,900,Paper birch
+904,900,Balsam poplar
+911,910,Red alder
+912,910,Bigleaf maple
+921,920,Gray pine
+922,920,California black oak
+923,920,Oregon white oak
+924,920,Blue oak
+925,920,Deciduous oak woodland
+926,920,Evergreen oak woodland
+931,920,Coast live oak
+932,920,Canyon-interior live oak
+941,940,Tan oak
+942,940,California laurel
+943,940,Giant chinkapin
+951,950,Pacific madrone
+952,950,Mesquite woodland
+953,950,Mountain brush woodland
+954,950,Intermountain maple woodland
+955,950,Misc. western hardwoods
+981,980,Sable Palm
+982,980,Mangrove
+991,990,Paulownia
+992,990,Melaluca
+993,990,Eucalyptus
+995,990,Other exotic hardwoods
