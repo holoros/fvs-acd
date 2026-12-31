@@ -12,7 +12,7 @@ FVS-ACD runs with three files: `AcadianGY.R`, `customRun_fvsRunAcadian.R`, and t
 
 ## Research versions
 
-Research versions from 12.11 to 14.1 (September 24, 2026) tested new mortality, diameter increment, and ingrowth components in R outside FVS. They are not on `main`. The 14.1 files are at tag `research-14.1` (https://github.com/holoros/fvs-acd/tree/research-14.1), and every earlier file is at tag `archive-2026-11-02` (https://github.com/holoros/fvs-acd/tree/archive-2026-11-02). Components that earn a place in production will be added to `AcadianGY.R` in its coding style, each behind a switch, meaning a setting in `ops` that turns the component on and is off unless a user sets it. Open work is listed in the issues (https://github.com/holoros/fvs-acd/issues).
+Research versions from 12.11 to 14.1 (September 24, 2026) tested new mortality, diameter increment, and ingrowth components in R outside FVS. They are not on `main`. The 14.1 files are at tag `research-14.1` (https://github.com/holoros/fvs-acd/tree/research-14.1), and every earlier file is at tag `archive-2026-11-02` (https://github.com/holoros/fvs-acd/tree/archive-2026-11-02). Components that earn a place in production will be added to `AcadianGY.R` in its coding style. The current candidate for review is on the `CandidateModel` branch (https://github.com/holoros/fvs-acd/tree/CandidateModel), which holds only the two model files and version notes. Open work is listed in the issues (https://github.com/holoros/fvs-acd/issues).
 
 ## What is here
 
