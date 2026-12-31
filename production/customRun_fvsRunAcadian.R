@@ -158,7 +158,7 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
       dplyr::mutate(ht = ifelse(tree %in% dub.ht.idx & dbh > 2.5, 
                                 pht, ht)) %>%
       calc_hcb(plot.data=plot.smry) %>%
-      dplyr::mutate(pcr = round((1 - phcb / pht) * 100, 1))
+      dplyr::mutate(pcr = round((1 - phcb / ht) * 100, 1))
     
     # write Acadian predicted values back to FVS for dubbed trees
    
@@ -182,7 +182,8 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
       cr_rows = tree %>% 
         dplyr::filter(tree %in% dub.cr.idx)
       
-      tree.aftrdub$cratio[cr_rows$tree] = cr_rows$pcr * -1
+      # At stop point 1 FVS crown imputation has already run. No need for negative crown ratio.
+      tree.aftrdub$cratio[cr_rows$tree] = cr_rows$pcr 
     }
     fvsSetTreeAttrs(tree.aftrdub[, c("ht","cratio")])
   }

@@ -26,6 +26,8 @@ AcadianVersionTag = "AcadianV12.5.1"
   # updated ingrowth tree id definition to prevent collision with tree ids from FVS
   # taper and dib bug fixes. Also updates to customRun_fvsRunAcadian.R to ensure fvsGetTreeAttrs() call is at the correct processing sequence step 
   # FVS expects diameter increment inside bark. Added FVS-NE bark ratios to sp.attr and code to make_fvs_tree()
+  # bug fixes in hardwood modifiers ddbh_hw_mod and tsurv_hw_mod
+  # custom_Run changed crown ratio imputation to pass positive values to circumvent issue with FFE
 
 # 12.5.0
   # significant rewrite of codebase   
@@ -767,33 +769,21 @@ ddbh = function(dbh, cr, bal.sw, bal.hw, csi, ddbh.b0.spp, ddbh.b2.spp, ddbh.b3.
 #' @param dbh.interaction Numeric: DBH interaction coefficient
 #' @return Numeric: Modifier value
 ddbh_hw_mod = function(sp, dbh, bal, form, risk, spp.coeff, dbh.interaction) {
-  
-  # Check for valid species, form and risk codes
-  if (is.na(form) | !(gsub('[^0-9]', '', form) %in% 1:8) |
-      is.na(risk) | !(gsub('[^0-9]', '', risk) %in% 1:4) |
-      !sp %in% c('RO', 'SM', 'YB', 'RM', 'PB', 'QA')) {
-    return(1)
-  }
-  
-  # Convert NHRI form classes
-  new.form = ifelse(form %in% c('F1', 'F7', 'F3', 'F4'), 'A', 'B')
-  
-  # Convert NHRI risk classes
-  new.risk = ifelse(risk %in% c('R1', 'R2'), 'LR', 'HR')
-  
-  # Set form indicators
-  form.b = ifelse(new.form == 'B', 1, 0)
-  
-  # Set risk indicators  
-  lr = ifelse(new.risk == 'LR', 1, 0)
-  
-  ddbh.hw.mod = (exp(-2.9487 - 0.1090 * dbh + 1.2111 * log(dbh) - 0.0430 * bal + 
-           spp.coeff - 0.0250 * form.b + 0.2176 * lr + 
-           dbh.interaction * dbh)) /
-    
-                (exp(-2.9487 - 0.1090 * dbh + 1.2111 * log(dbh) - 0.0430 * bal + 
-                     spp.coeff + dbh.interaction * dbh + 0.2176))
-  
+
+  # valid species, form and risk codes (vectorized)
+  valid = !is.na(form) & gsub('[^0-9]', '', form) %in% 1:8 &
+    !is.na(risk) & gsub('[^0-9]', '', risk) %in% 1:4 &
+    sp %in% c('RO', 'SM', 'YB', 'RM', 'PB', 'QA')
+
+  # NHRI form class indicators
+  form.b = ifelse(form %in% c('F1', 'F7', 'F3', 'F4'), 0, 1)
+  lr     = ifelse(risk %in% c('R1', 'R2'), 1, 0)
+
+  ddbh.hw.mod = ifelse(valid, (exp(-2.9487 - 0.1090 * dbh + 1.2111 * log(dbh) - 0.0430 * bal +
+                                     spp.coeff - 0.0250 * form.b + 0.2176 * lr + dbh.interaction * dbh)) /
+                         (exp(-2.9487 - 0.1090 * dbh + 1.2111 * log(dbh) - 0.0430 * bal +
+                                spp.coeff + dbh.interaction * dbh + 0.2176)),
+                       1)
   ddbh.hw.mod
 }
 
@@ -1767,34 +1757,18 @@ tsurv_sbw_mod = function(dbh, cr, ht, bal.hw, bal.sw, ht.sw.avg, sbw.cdef, b1, b
 #' @return Numeric: Survival probability modifier (0-1)
 tsurv_hw_mod = function(dbh, bal, ba.plot, form, b0, b1) {
   
-  # Convert NHRI form classes
-  if (form == 'F1') {
-    new.form = 'STM'
-  } else if (form == 'F2') {
-    new.form = 'SWP'
-  } else if (form %in% c('F5', 'F8')) {
-    new.form = 'MST'
-  } else {
-    new.form = 'OTHER'
-  }
-  
-  # Set form indicators
-  stm = ifelse(new.form == 'STM', 1, 0)
-  swp = ifelse(new.form == 'SWP', 1, 0)
-  
-  
+  # NHRI form indicators: F1 = STM, F2 = SWP
+  stm = ifelse(!is.na(form) & form == 'F1', 1, 0)
+  swp = ifelse(!is.na(form) & form == 'F2', 1, 0)
+
   hw.surv.mod = (exp(15.1991 - 0.1509 * dbh - 0.1232 * bal - 1.4053 * sqrt(ba.plot) +
                        b0 + b1 * dbh + 3.3082 * stm + 2.2518 * swp) /
                    (1 + exp(15.1991 - 0.1509 * dbh - 0.1232 * bal - 1.4053 * sqrt(ba.plot) +
                               b0 + b1 * dbh + 3.3082 * stm + 2.2518 * swp)))/
-    (exp(15.1991 - 0.1509 * dbh - 0.1232 * bal - 1.4053 * sqrt(ba.plot) +
-           b0 + b1 * dbh + 3.3082) /  
-       (1 + exp(15.1991 - 0.1509 * dbh - 0.1232 * bal - 1.4053 * sqrt(ba.plot) +
-                  b0 + b1 * dbh + 3.3082)))
-  
-  
+    (exp(15.1991 - 0.1509 * dbh - 0.1232 * bal - 1.4053 * sqrt(ba.plot) + b0 + b1 * dbh + 3.3082) /
+       (1 + exp(15.1991 - 0.1509 * dbh - 0.1232 * bal - 1.4053 * sqrt(ba.plot) + b0 + b1 * dbh + 3.3082)))
+
   hw.surv.mod
-  
 }
 
 #' Plot thinning survival modifier
@@ -2028,8 +2002,7 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
       dplyr::left_join(tsurv.hw.spp, 
                        by = 'sp') %>%
       dplyr::mutate(tsurv.hw.mod = ifelse(!is.na(form) & gsub('[^0-9]', '', form) %in% 1:8 & sp %in% c('RO', 'YB', 'RM', 'PB', 'QA') & !is.na(b0),
-                                          purrr::pmap_dbl(list(dbh, bal, ba.plot, form, b0, b1), 
-                                                          tsurv_hw_mod),
+                                          tsurv_hw_mod(dbh, bal, ba.plot, form, b0, b1),
                                           1)) %>%
       dplyr::select(-b0, -b1)
   } else {
@@ -2317,7 +2290,7 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
 #' @param min.dbh.ingrowth Numeric: Minimum DBH threshold for ingrowth (cm)
 #' @return Numeric: Species composition probability (0-1)
     comp_ingrowth = function(ba, ba.perc.grp, b0, b1, b2, b3, b4, 
-                             csi=stand$csi, min.dbh.ingrowth) {
+                             csi, min.dbh.ingrowth) {
       
       # Calculate percent  
       sp.perc = b0 + b1 * ba + b2 * ba.perc.grp + b3 * csi + b4 * min.dbh.ingrowth
@@ -2335,6 +2308,7 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
 #' @param plot.data Dataframe: Plot summary data
 #' @param min.dbh.ingrowth Numeric: Minimum DBH treshold for ingrowth trees (cm)
 #' @param begin.tree.id Integer: Ingrowth beginning tree id 
+#' @param csi Numeric: Climate site index (m)
 #' @param sp.attr.data Dataframe: species functional attributes table (default sp.attr)
 #' @return Dataframe: Ingrowth tree list
     create_ingrowth_tree = function(tree.data, 
@@ -2342,6 +2316,7 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
                                     plot.data, 
                                     min.dbh.ingrowth, 
                                     begin.tree.id,
+                                    csi,
                                     sp.attr.data) {
       
       # Break down species groups into individual species
@@ -2395,9 +2370,12 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
           dplyr::left_join(tree.max.bal, 
                            by = 'plot') %>% 
           dplyr::mutate(bal=bal + dplyr::coalesce(bal.plot.max, 0)) %>% # future proof - coalesce() to handle cases where we have plots with no existing tree records
-          calc_ht(tree.data=., plot.data = plot.data) %>%
+          calc_ht(tree.data=., 
+                  plot.data = plot.data, 
+                  csi = csi) %>%
           dplyr::mutate(ht = pht) %>% 
-          calc_hcb(tree.data=., plot.data = plot.data) %>%
+          calc_hcb(tree.data=., 
+                   plot.data = plot.data) %>%
           dplyr::mutate(hcb = phcb,
                         cr=1-(phcb/ht))
       }
@@ -2471,12 +2449,12 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
         # by = c('plot', 'sp.grp.ingrowth')) %>% # when using all possible species
         dplyr::mutate(sp.ba = ifelse(is.na(sp.ba), 0, sp.ba),
                       ba.perc.grp = ifelse(ba.plot == 0, 0, sp.ba / ba.plot),
-                      idx = match(sp.grp.ingrowth, ingrowth.comp.spp$group),
-                      b0 = ingrowth.comp.spp$b0[idx],
-                      b1 = ingrowth.comp.spp$b1[idx],
-                      b2 = ingrowth.comp.spp$b2[idx],
-                      b3 = ingrowth.comp.spp$b3[idx],
-                      b4 = ingrowth.comp.spp$b4[idx],
+                      idx = match(sp.grp.ingrowth, ingrowth.comp.spp.df$group),
+                      b0 = ingrowth.comp.spp.df$b0[idx],
+                      b1 = ingrowth.comp.spp.df$b1[idx],
+                      b2 = ingrowth.comp.spp.df$b2[idx],
+                      b3 = ingrowth.comp.spp.df$b3[idx],
+                      b4 = ingrowth.comp.spp.df$b4[idx],
                       comp.prob = purrr::pmap_dbl(list(ba.plot, 
                                                        ba.perc.grp, 
                                                        b0, b1, b2, b3, b4,
@@ -2498,7 +2476,8 @@ calc_mortality = function(tree.data, plot.data, region = stand$region,
                                            tree.ingrowth, 
                                            plot.data,
                                            min.dbh.ingrowth,
-                                           begin.tree.id,
+                                           begin.tree.id + nrow(tree.data),
+                                           csi,
                                            sp.attr.data)%>%
         dplyr::left_join(calib.spp, 
                          by = 'sp')
@@ -3271,7 +3250,7 @@ Acadian.GY = function(tree, stand, ops = NULL) {
 #' @param tree Dataframe: Tree list
 #' @param stand Dataframe: Stand attributes
 #' @param ops Dataframe: 
-#' @return Dataframe: Plot top height values with columns for plot and topht
+#' @return Dataframe: Projected tree list 
 #'
 AcadianGYOneStand = function(tree, stand, ops)
 {
@@ -3343,7 +3322,8 @@ AcadianGYOneStand = function(tree, stand, ops)
   #all may be missing when code us used to grow tree lists from other sources. 
   tree=tree %>% 
           #predicted height
-    calc_ht(plot.data = plot.smry) %>% 
+    calc_ht(plot.data = plot.smry,
+            csi = stand$csi) %>% 
     dplyr::mutate(#use predicted height if missing or > 50m and DBH> 2.5cm
            ht= dplyr::case_when((ht %in% c(NA, 0)| ht>50) & dbh>2.5 ~pht,
                         TRUE ~ ht)) %>% 
@@ -3379,15 +3359,45 @@ AcadianGYOneStand = function(tree, stand, ops)
  
 ##### Diameter increment ####
   tree = tree %>%
-    calc_ddbh(plot.data = plot.smry)
+    calc_ddbh(plot.data = plot.smry,
+              csi = stand$csi,
+              region = stand$region,
+              use.cap.dbh = ops$use.cap.dbh,
+              use.sbw.mod = ops$use.sbw.mod,
+              use.hw.mod = ops$use.hw.mod,
+              use.thin.mod = ops$use.thin.mod,
+              thin.ba.perc.rmv = ops$thin.ba.perc.rmv,
+              thin.ba.pre = ops$thin.ba.pre,
+              thin.qmd.ratio = ops$thin.qmd.ratio,
+              thin.year = ops$thin.year,
+              sbw.cdef = ops$sbw.cdef,
+              sbw.yr = ops$sbw.yr,
+              sbw.dur = ops$sbw.dur)
  
 ##### Height increment ####  
   tree= tree %>%
-    calc_dht(plot.data = plot.smry)
+    calc_dht(plot.data = plot.smry,
+             csi = stand$csi,
+             use.cap.ht = ops$use.cap.ht,
+             use.sbw.mod = ops$use.sbw.mod,
+             use.thin.mod = ops$use.thin.mod,
+             thin.ba.perc.rmv = ops$thin.ba.perc.rmv,
+             thin.ba.pre = ops$thin.ba.pre,
+             thin.qmd.ratio = ops$thin.qmd.ratio,
+             thin.year = ops$thin.year,
+             sbw.cdef = ops$sbw.cdef,
+             sbw.yr = ops$sbw.yr,
+             sbw.dur = ops$sbw.dur,
+             region = stand$region)
 
 #### Crown recession ####
   tree= tree %>%
-    calc_dhcb(plot.data = plot.smry) 
+    calc_dhcb(plot.data = plot.smry,
+              use.thin.mod = ops$use.thin.mod,
+              thin.ba.perc.rmv = ops$thin.ba.perc.rmv,
+              thin.ba.pre = ops$thin.ba.pre,
+              thin.qmd.ratio = ops$thin.qmd.ratio,
+              thin.year = ops$thin.year) 
   
   # if (verbose) cat ("mean tree$dHCB.thin.mod=",mean(tree$dHCB.thin.mod),"\n")  
   # cat ("na dbh values=", sum(is.na(tree$dbh)), "\n")
@@ -3398,12 +3408,27 @@ AcadianGYOneStand = function(tree, stand, ops)
 #### Mortality ####
   ## Mortality from version 12.1.6
   tree=tree %>% 
-    calc_mortality(plot.data=plot.smry)
+    calc_mortality(plot.data = plot.smry,
+                   region = stand$region,
+                   use.sbw.mod = ops$use.sbw.mod,
+                   use.hw.mod = ops$use.hw.mod,
+                   use.thin.mod = ops$use.thin.mod,
+                   thin.ba.perc.rmv = ops$thin.ba.perc.rmv,
+                   thin.ba.pre = ops$thin.ba.pre,
+                   thin.qmd.ratio = ops$thin.qmd.ratio,
+                   thin.year = ops$thin.year,
+                   sbw.cdef = ops$sbw.cdef,
+                   sbw.yr = ops$sbw.yr,
+                   sbw.dur = ops$sbw.dur)
   
 #### Ingrowth ####
   if(ops$use.ingrowth == TRUE){
     ingrowth= tree %>% 
-      calc_ingrowth(plot.data=plot.smry)
+      calc_ingrowth(plot.data = plot.smry,
+                    csi = stand$csi,
+                    min.dbh.ingrowth = ops$ingrowth.min.dbh,
+                    cut.point.ingrowth = ops$ingrowth.thrshld,
+                    begin.tree.id = ops$ingrowth.tree.id)
   }
 
 #### Output ####  
@@ -3635,7 +3660,7 @@ calc_taper = function(model = c('kozak', 'westfall'), sp, dbh, ht, ht.dia,
 #### Bark ratio ####
 
 # Bark ratio parameters 
-bark.ratio.df = dplyr::tribble(
+bark.ratio.spp = dplyr::tribble(
   ~species, ~pcnt.bark, ~b0, ~b1,
   "AB", 7, 1, 1,
   "BC", 10, 1, 1,
