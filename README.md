@@ -4,25 +4,31 @@ AcadianGY is the R implementation of the Acadian variant of the Forest Vegetatio
 
 ## Production model
 
-The production model is version 12.5.1, maintained by Ben Rice on the `main` branch of https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface. `production/` holds byte copies of its two files, taken from commit a8036ef3 (November 20, 2026). The official USDA build of FVS ships the earlier 12.5.0.
+The production model is version 12.5.1, maintained by Ben Rice on the `main` branch of https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface. The two files in `production/` are exact copies from December 11, 2026. The official USDA release of FVS has the earlier 12.5.0.
 
-FVS-ACD runs with three files: `AcadianGY.R`, `customRun_fvsRunAcadian.R`, and the FVS-NE shared library (`.dll` on Windows, `.so` on Linux). In R it also needs the `fvsOL` and `rFVS` packages, both built from the FVS interface repository. FVS loads the two R files from `fvsOL/inst/extdata/`, and the runner calls the model at FVS stop points to impute missing heights and crown ratios and to replace diameter growth, height growth, mortality, ingrowth, and optionally merchantable volume.
+FVS-ACD runs with three files: `AcadianGY.R`, `customRun_fvsRunAcadian.R`, and the FVS-NE shared library (`.dll` on Windows, `.so` on Linux). In R it also needs the `fvsOL` and `rFVS` packages, both built from the FVS interface repository. To update an installed copy of FVS, replace the two R files in the `extdata` folder of the `fvsOL` package.
 
-`docs/production/AcadianModelOverview.html` describes each model component with its source and R function, and `docs/production/FvsAcdUserGuide.pdf` explains how to run the variant in FVS.
+- [Model overview](docs/production/AcadianModelOverview.html), November 3, 2026: each model component with its equation, source and R function
+- [User guide](docs/production/FvsAcdUserGuide.pdf): how to run FVS-ACD
 
-## Research versions
+## Candidate model
 
-Research versions from 12.11 to 14.1 (September 24, 2026) tested new mortality, diameter increment, and ingrowth components in R outside FVS. They are not on `main`. The 14.1 files are at tag `research-14.1` (https://github.com/holoros/fvs-acd/tree/research-14.1), and every earlier file is at tag `archive-2026-11-02` (https://github.com/holoros/fvs-acd/tree/archive-2026-11-02). Components that earn a place in production will be added to `AcadianGY.R` in its coding style. The current candidate for review is on the `CandidateModel` branch (https://github.com/holoros/fvs-acd/tree/CandidateModel), which holds only the two model files and version notes. Open work is listed in the issues (https://github.com/holoros/fvs-acd/issues).
+Version 14.4 is under review and is not production code. The two model files and version notes are on the [CandidateModel branch](https://github.com/holoros/fvs-acd/tree/CandidateModel).
 
 ## What is here
 
 | Path | Contents |
 |:--|:--|
-| `production/` | the 12.5.1 model and its FVS runner |
-| `docs/production/` | the model overview and the FVS-ACD user guide |
+| `production/` | the 12.5.1 model and the file that runs it in FVS |
+| `docs/production/` | the model overview and user guide |
+| `docs/northern-forest-evaluation.md` | how FVS-ACD was used in a six state model comparison |
+| `benchmarks/seven_islands_100yr_20261203/` | summary results and code for a 100 year comparison of growth models on Seven Islands land |
+| `evaluation/2026-11-regional/` | code for the November 2026 comparison with remeasured plots |
+| `CHANGELOG.md` | releases, with links and file checksums |
 | `CLAUDE.md` | rules for AI assistants working on this code |
-| `CHANGELOG.md` | releases with file checksums, and where to find each |
 | `CITATION.cff` | citation record |
+
+Research versions 12.11 to 14.1 were not adopted. The changelog says where to find them.
 
 ## Data policy
 
