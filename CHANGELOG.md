@@ -6,13 +6,13 @@ All code changes from that version: https://github.com/holoros/fvs-acd/compare/d
 
 ## Running it
 
-Copy both files over the ones in the `extdata` folder of the `fvsOL` package. **The new equations are off until you turn them on.** They can also be set in the FVS interface. Names containing v143 or v144 mark code added for this candidate.
+Copy both files over the ones in the `extdata` folder of the `fvsOL` package. **The new equations are on.** To run the production equations instead, set the first three settings in the table to "No", in `runOps` or in the FVS interface. Production in that case still includes the hardwood percentage change under Maximum SDI. Names containing v143 or v144 mark code added for this candidate.
 
 | Setting in `runOps` | Use for 14.4 | If not set | What it does |
 |:--|:--|:--|:--|
-| `uiAcadianTreeMort143` | "Yes" | "No" | annual mortality equation for each tree, in place of the stand mortality event |
-| `uiAcadianDG143` | "Yes" | "No" | diameter increment equation |
-| `uiAcadianDHT143` | "Yes" | "No" | height increment equation |
+| `uiAcadianTreeMort143` | "Yes" | "Yes" | annual mortality equation for each tree, in place of the stand mortality event |
+| `uiAcadianDG143` | "Yes" | "Yes" | diameter increment equation |
+| `uiAcadianDHT143` | "Yes" | "Yes" | height increment equation |
 | `uiAcadianMortHarvestV144` | "Yes" | "Yes" | mortality multiplier for years since harvest |
 | `uiAcadianMortHwclassV144` | "Yes" | "Yes" | mortality multiplier for hardwood form and risk class |
 | `uiAcadianMortBeechV144` | "Yes" | "Yes" | mortality multiplier for beech by DBH |
