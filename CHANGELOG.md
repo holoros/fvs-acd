@@ -1,5 +1,7 @@
 # Changelog
 
+> **Superseded.** Review the 14.4 files on the [CandidateModel branch](https://github.com/holoros/fvs-acd/tree/CandidateModel), which start from the December 11, 2026 production release. On December 31, 2026 the model files here were replaced with those. They fix three errors: fast height growth of trees below 5 m, hardwood basal area passed as a proportion to the maximum SDI equation, and a hardwood class multiplier that never acted. Results below were run before the fixes.
+
 ## Production releases
 
 | Version | Date | Changes | md5 of `AcadianGY.R` |
