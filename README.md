@@ -22,11 +22,14 @@ Version 14.4 is under review and is not production code. The two model files and
 | `production/` | the 12.5.1 model and the file that runs it in FVS |
 | `docs/production/` | the model overview and user guide |
 | `docs/northern-forest-evaluation.md` | how FVS-ACD was used in a six state model comparison |
-| `benchmarks/seven_islands_100yr_20261203/` | summary results and code for a 100 year comparison of growth models on Seven Islands land |
-| `evaluation/2026-11-regional/` | code for the November 2026 comparison with remeasured plots |
 | `CHANGELOG.md` | releases, with links and file checksums |
 | `CLAUDE.md` | rules for AI assistants working on this code |
 | `CITATION.cff` | citation record |
+
+Two analyses are kept at the tag [analyses-2026-12](https://github.com/holoros/fvs-acd/tree/analyses-2026-12):
+
+- [Seven Islands comparison](https://github.com/holoros/fvs-acd/tree/analyses-2026-12/benchmarks/seven_islands_100yr_20261203): summary results and code for a 100 year comparison of growth models on Seven Islands land
+- [Regional evaluation](https://github.com/holoros/fvs-acd/tree/analyses-2026-12/evaluation/2026-11-regional): code for the November 2026 comparison with remeasured plots
 
 Research versions 12.11 to 14.1 were not adopted. The changelog says where to find them.
 
