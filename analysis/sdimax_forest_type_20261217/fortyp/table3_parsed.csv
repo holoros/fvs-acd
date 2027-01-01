@@ -1,0 +1,368 @@
+init_grp,spcd,common,eq,eqname
+1,11,Pacific silver fir,18,Western hemlock
+2,14,Santa lucia fir,18,Western hemlock
+2,15,White fir,15,Douglas fir
+3,17,Grand fir,18,Western hemlock
+4,18,Corkbark fir,1,Spruce-fir
+4,19,Subalpine fir,1,Spruce-fir
+5,20,California red fir,18,Western hemlock
+5,21,Shasta red fir,18,Western hemlock
+6,120,Bishop pine,10,Ponderosa pine
+7,22,Noble fir,18,Western hemlock
+8,41,Port-Orford-cedar,18,Western hemlock
+9,42,Alaska-yellow-cedar,18,Western hemlock
+10,81,Incense-cedar,18,Western hemlock
+11,242,Western redcedar,18,Western hemlock
+12,50,Cypress,10,Ponderosa pine
+12,51,Arizona cypress,10,Ponderosa pine
+12,52,Baker cypress,10,Ponderosa pine
+12,53,Tecate cypress,10,Ponderosa pine
+12,54,Monterey cypress,10,Ponderosa pine
+12,55,Sargent cypress,10,Ponderosa pine
+13,73,Western larch,2,Western larch
+14,93,Engelmann spruce,1,Spruce-fir
+15,96,Blue spruce,1,Spruce-fir
+16,90,Spruce sp.,1,Spruce-fir
+16,94,White spruce,1,Spruce-fir
+16,99,Lutz spruce,1,Spruce-fir
+17,95,Black spruce,3,Black spruce
+18,98,Sitka spruce,18,Western hemlock
+19,101,Whitebark pine,10,Ponderosa pine
+20,102,Bristlecone pine,10,Ponderosa pine
+20,104,Foxtail pine,8,Western white pine
+20,142,Gr.Basin brstlcone pine,10,Ponderosa pine
+21,103,Knobcone pine,8,Western white pine
+22,112,Apache pine,10,Ponderosa pine
+22,114,Southwestern white pine,10,Ponderosa pine
+22,118,Chihuahua pine,10,Ponderosa pine
+22,137,Washoe pine,10,Ponderosa pine
+22,138,Four-leaf pine,10,Ponderosa pine
+22,139,Torreya pine,10,Ponderosa pine
+22,141,Arizona pine,10,Ponderosa pine
+23,108,Lodgepole pine,5,Lodgepole pine
+24,109,Coulter pine,10,Ponderosa pine
+25,113,Limber pine,10,Ponderosa pine
+26,122,Ponderosa pine,10,Ponderosa pine
+26,135,Arizona pine,10,Ponderosa pine
+27,117,Sugar pine,10,Ponderosa pine
+28,119,Western white pine,8,Western white pine
+29,124,Monterey pine,10,Ponderosa pine
+30,201,Bigcone douglas-fir,15,Douglas fir
+31,202,Douglas-fir,15,Douglas fir
+32,211,Redwood,19,Redwood
+33,212,Giant sequoia,19,Redwood
+34,263,Western hemlock,18,Western hemlock
+35,264,Mountain hemlock,18,Western hemlock
+36,116,Jeffrey pine,10,Ponderosa pine
+38,64,Western juniper,10,Ponderosa pine
+40,72,Subalpine larch,2,Western larch
+40,92,Brewer spruce,18,Western hemlock
+40,231,Pacific yew,18,Western hemlock
+40,232,Florida yew,18,Western hemlock
+40,251,Calif. torreya(nutmeg),18,Western hemlock
+40,252,Florida nutmeg,18,Western hemlock
+41,105,Jack pine,4,Jack pine
+42,125,Red pine,11,Red pine
+44,107,Sand pine,4,Jack pine
+45,110,Shortleaf pine,6,Shortleaf pine
+46,111,Slash pine,7,Slash pine
+47,115,Spruce pine,4,Jack pine
+48,121,Longleaf pine,9,Longleaf pine
+49,123,Table Mountain pine,4,Jack pine
+50,126,Pitch pine,4,Jack pine
+51,128,Pond pine,12,Pond pine
+52,131,Loblolly pine,14,Loblolly pine
+53,129,Eastern white pine,13,Eastern white pine
+54,132,Virginia pine,4,Jack pine
+55,10,Fir sp.,1,Spruce-fir
+55,12,Balsam fir,1,Spruce-fir
+55,16,Fraser fir,1,Spruce-fir
+58,97,Red spruce,1,Spruce-fir
+59,43,Atlantic white-cedar,16,Northern white cedar
+60,241,Northern white-cedar,16,Northern white cedar
+61,221,Baldcypress,31,Sweetgum
+61,222,Pondcypress,31,Sweetgum
+61,223,Montezuma baldcypress,31,Sweetgum
+63,66,Rocky Mountain juniper,10,Ponderosa pine
+64,67,Southern redcedar,4,Jack pine
+64,68,Eastern redcedar,4,Jack pine
+65,71,Tamarack (native),1,Spruce-fir
+66,260,Hemlock sp.,17,Eastern hemlock
+66,261,Eastern hemlock,17,Eastern hemlock
+66,262,Carolina hemlock,17,Eastern hemlock
+70,70,Larch (introduced),1,Spruce-fir
+70,91,Norway spruce,1,Spruce-fir
+70,136,Austrian pine,11,Red pine
+70,145,Italian stone pine,4,Jack pine
+71,130,Scotch pine,4,Jack pine
+72,144,Japanese black pine,4,Jack pine
+81,802,White oak,29,Oaks and hickory
+82,806,Scarlet oak,29,Oaks and hickory
+83,823,Bur oak,10,Ponderosa pine
+84,832,Chestnut oak,29,Oaks and hickory
+85,833,Northern Red oak,29,Oaks and hickory
+86,809,Northern pin oak,29,Oaks and hickory
+86,835,Post oak,29,Oaks and hickory
+86,840,Dwarf(sand) post oak,29,Oaks and hickory
+87,813,"Cherrybark oak,Swamp Rd",29,Oaks and hickory
+87,825,Swamp chestnut oak,29,Oaks and hickory
+87,834,Shumard oak,29,Oaks and hickory
+87,836,Delta post oak,29,Oaks and hickory
+88,812,Southern red oak,29,Oaks and hickory
+89,808,Durand oak,29,Oaks and hickory
+89,816,"Bear oak, Scrub oak",29,Oaks and hickory
+89,819,Turkey oak,29,Oaks and hickory
+89,841,Dwarf live oak,29,Oaks and hickory
+89,842,Bluejack oak,29,Oaks and hickory
+90,401,Water hickory,29,Oaks and hickory
+90,405,Shellbark hickory,29,Oaks and hickory
+91,404,Pecan,29,Oaks and hickory
+92,400,Hickory sp.,29,Oaks and hickory
+92,402,Bitternut hickory,29,Oaks and hickory
+92,403,Pignut hickory,29,Oaks and hickory
+92,406,Nutmeg hickory,29,Oaks and hickory
+92,407,Shagbark hickory,29,Oaks and hickory
+92,408,Black hickory,29,Oaks and hickory
+92,409,Mockernut hickory,29,Oaks and hickory
+92,410,Sand hickory,29,Oaks and hickory
+93,521,Common persimmon,29,Oaks and hickory
+93,931,Sassafras,29,Oaks and hickory
+94,972,American elm,36,"Elm,ash,cottonwood"
+94,975,Slippery elm,36,"Elm,ash,cottonwood"
+94,977,Rock elm,36,"Elm,ash,cottonwood"
+95,316,Red maple,25,Red maple
+96,314,Black maple,27,"Maple,beech,birch"
+96,318,Sugar maple,27,"Maple,beech,birch"
+97,317,Silver maple,25,Red maple
+98,370,Birch sp.,27,"Maple,beech,birch"
+98,371,Yellow birch,27,"Maple,beech,birch"
+98,372,Sweet birch,27,"Maple,beech,birch"
+99,375,Paper birch,28,Paper birch
+99,376,Western paper birch,28,Paper birch
+99,377,Alaska paper birch,28,Paper birch
+99,378,NW paper birch,28,Paper birch
+99,379,Gray birch,28,Paper birch
+100,461,Sugarberry,36,"Elm,ash,cottonwood"
+101,500,Hawthorn,29,Oaks and hickory
+101,501,Hawthorn crus-galli,29,Oaks and hickory
+101,502,Hawthorn mollis,29,Oaks and hickory
+101,552,Honeylocust,27,"Maple,beech,birch"
+101,571,Kentucky coffeetree,25,Red maple
+101,641,Osage-orange,29,Oaks and hickory
+102,531,American beech,27,"Maple,beech,birch"
+103,541,White ash,33,"Cherry,ash,yellow poplar"
+104,543,Black ash,33,"Cherry,ash,yellow poplar"
+105,544,Green ash,36,"Elm,ash,cottonwood"
+106,591,American holly,25,Red maple
+107,601,Butternut,30,Black walnut
+108,602,Black walnut,30,Black walnut
+109,611,Sweetgum,31,Sweetgum
+110,621,Yellow-poplar,33,"Cherry,ash,yellow poplar"
+111,653,Sweetbay,25,Red maple
+112,691,Water tupelo,31,Sweetgum
+113,693,Blackgum,31,Sweetgum
+114,694,Swamp tupelo,31,Sweetgum
+115,460,Hackberry sp.,36,"Elm,ash,cottonwood"
+115,462,Hackberry,36,"Elm,ash,cottonwood"
+115,463,Netleaf hackberry,36,"Elm,ash,cottonwood"
+116,731,Sycamore,36,"Elm,ash,cottonwood"
+117,741,Balsam poplar,32,Aspen
+118,740,Cottonwood sp.,36,"Elm,ash,cottonwood"
+118,742,Eastern cottonwood,36,"Elm,ash,cottonwood"
+118,744,Swamp cottonwood,36,"Elm,ash,cottonwood"
+118,745,Plains cottonwood,36,"Elm,ash,cottonwood"
+118,748,Rio Grande cottonwood,36,"Elm,ash,cottonwood"
+118,749,Narrowleaf cottonwood,36,"Elm,ash,cottonwood"
+118,752,Silver poplar,36,"Elm,ash,cottonwood"
+119,743,Bigtooth aspen,32,Aspen
+119,746,Quaking aspen,32,Aspen
+120,837,Black oak,29,Oaks and hickory
+121,762,Black cherry,33,"Cherry,ash,yellow poplar"
+122,901,Black locust,29,Oaks and hickory
+123,920,Willow,25,Red maple
+123,921,Peachleaf willow,25,Red maple
+123,922,Black willow,25,Red maple
+123,924,Scouler willow,25,Red maple
+123,927,White willow,25,Red maple
+123,929,Weeping willow,25,Red maple
+124,950,Basswood sp.,35,Basswood
+124,951,American basswood,35,Basswood
+124,952,White basswood,35,Basswood
+124,953,Carolina basswood,35,Basswood
+125,831,Willow oak,29,Oaks and hickory
+127,555,Loblolly-bay,25,Red maple
+127,721,Redbay,33,"Cherry,ash,yellow poplar"
+128,822,Overcup oak,29,Oaks and hickory
+129,373,River birch,28,Paper birch
+130,312,Bigleaf maple,25,Red maple
+131,351,Red alder,26,Red alder
+132,361,Pacific madrone,29,Oaks and hickory
+132,362,Arizona madrone,29,Oaks and hickory
+132,363,Texas madrone,29,Oaks and hickory
+133,431,Golden chinkapin,29,Oaks and hickory
+134,807,Blue oak,29,Oaks and hickory
+135,542,Oregon ash,33,"Cherry,ash,yellow poplar"
+136,631,Tanoak,25,Red maple
+137,747,Black cottonwood,36,"Elm,ash,cottonwood"
+138,801,Coast live oak,29,Oaks and hickory
+139,818,California black oak,29,Oaks and hickory
+140,815,Oregon white oak,29,Oaks and hickory
+141,981,California laurel,29,Oaks and hickory
+142,805,Canyon live oak,29,Oaks and hickory
+142,839,Interior live oak,29,Oaks and hickory
+143,828,Nuttall oak,29,Oaks and hickory
+144,712,"Paulownia, Empress tree",27,"Maple,beech,birch"
+145,992,Melaluca,1,Spruce-fir
+146,355,European alder,26,Red alder
+146,974,Siberian elm,36,"Elm,ash,cottonwood"
+146,993,Chinaberry,33,"Cherry,ash,yellow poplar"
+146,994,Chinese tallowtree,25,Red maple
+146,995,Tung-oil tree,25,Red maple
+147,911,Sabal palm,29,Oaks and hickory
+148,510,Eucalyptus,15,Douglas fir
+149,989,Mangrove,25,Red maple
+151,311,Florida maple,25,Red maple
+151,341,Ailanthus,25,Red maple
+151,374,Water birch,28,Paper birch
+151,381,"Chittamwood,Gum bumelia",25,Red maple
+151,551,Waterlocust,25,Red maple
+151,692,Ogechee tupelo,31,Sweetgum
+151,722,"Water elm,Planer tree",33,"Cherry,ash,yellow poplar"
+151,804,Swamp white oak,29,Oaks and hickory
+152,310,Maple sp.,25,Red maple
+152,315,Striped maple,27,"Maple,beech,birch"
+152,319,Mountain maple,25,Red maple
+152,320,Norway maple,25,Red maple
+152,356,Serviceberry,25,Red maple
+152,367,Pawpaw,25,Red maple
+152,391,"Am.hornbeam,musclewood",25,Red maple
+152,421,American chestnut,25,Red maple
+152,422,Allegheny chinkapin,29,Oaks and hickory
+152,423,Ozark chinkapin,29,Oaks and hickory
+152,450,Catalpa sp.,27,"Maple,beech,birch"
+152,451,Southern catalpa,27,"Maple,beech,birch"
+152,452,Northern catalpa,27,"Maple,beech,birch"
+152,471,Eastern redbud,25,Red maple
+152,650,Magnolia sp.,33,"Cherry,ash,yellow poplar"
+152,651,Cucumbertree,33,"Cherry,ash,yellow poplar"
+152,652,Southern magnolia,33,"Cherry,ash,yellow poplar"
+152,654,Bigleaf magnolia,33,"Cherry,ash,yellow poplar"
+152,655,Mountain magnolia,33,"Cherry,ash,yellow poplar"
+152,656,Ashe's magnolia,33,"Cherry,ash,yellow poplar"
+152,657,Pyramid magnolia,33,"Cherry,ash,yellow poplar"
+152,658,Umbrella magnolia,33,"Cherry,ash,yellow poplar"
+152,660,Apple sp.,29,Oaks and hickory
+152,661,Oregan crabapple,29,Oaks and hickory
+152,662,Southern crabapple,29,Oaks and hickory
+152,663,Sweet crabapple,29,Oaks and hickory
+152,664,Prarie crabapple,29,Oaks and hickory
+152,665,Apple,29,Oaks and hickory
+152,680,Mulberry sp.,25,Red maple
+152,681,White mulberry,25,Red maple
+152,682,Red mulberry,25,Red maple
+152,683,Texas mulberry,25,Red maple
+152,684,Black mulberry,25,Red maple
+152,701,Eastern hophornbeam,25,Red maple
+152,702,Knowlton hophornbean,25,Red maple
+152,711,Sourwood,25,Red maple
+152,760,Prunus sp.,25,Red maple
+152,761,Pin cherry,25,Red maple
+152,763,Chokecherry,25,Red maple
+152,764,Peach,25,Red maple
+152,765,Canada plum,25,Red maple
+152,766,Wild plum,25,Red maple
+152,768,Bitter cherry,25,Red maple
+152,851,Mountain ash,25,Red maple
+152,900,Locust sp.,29,Oaks and hickory
+152,935,American mountain-ash,25,Red maple
+152,936,European mountain-ash,25,Red maple
+152,937,Northern mountain-ash,25,Red maple
+152,938,Greene mountain-ash,25,Red maple
+152,939,Western mountain-ash,25,Red maple
+152,970,Elm sp.,36,"Elm,ash,cottonwood"
+152,976,September elm,36,"Elm,ash,cottonwood"
+153,330,"Buckeye,horsechestnut",27,"Maple,beech,birch"
+153,331,Ohio buckeye,27,"Maple,beech,birch"
+153,332,Yellow buckeye,27,"Maple,beech,birch"
+153,333,California buckeye,27,"Maple,beech,birch"
+153,334,Texas buckeye,27,"Maple,beech,birch"
+153,335,Bottlebrush buckeye,27,"Maple,beech,birch"
+153,336,Red buckeye,27,"Maple,beech,birch"
+153,337,Painted buckeye,27,"Maple,beech,birch"
+153,345,"Mimosa, silktree",36,"Elm,ash,cottonwood"
+153,346,Woman's tongue,36,"Elm,ash,cottonwood"
+153,350,Alder sp.,26,Red alder
+153,352,White alder,26,Red alder
+153,353,Mountain alder,26,Red alder
+153,481,Yellowwood,25,Red maple
+153,490,Dogwood sp.,25,Red maple
+153,491,Flowering dogwood,25,Red maple
+153,492,Pacific dogwood,26,Red alder
+153,540,Ash sp.,33,"Cherry,ash,yellow poplar"
+153,545,Pumpkin ash,33,"Cherry,ash,yellow poplar"
+153,546,Blue ash,33,"Cherry,ash,yellow poplar"
+153,547,Velvet ash,33,"Cherry,ash,yellow poplar"
+153,548,Carolina ash,33,"Cherry,ash,yellow poplar"
+153,549,Singleleaf ash,33,"Cherry,ash,yellow poplar"
+153,580,Silverbell,25,Red maple
+153,600,Walnut,30,Black walnut
+153,603,Calif. black walnut,30,Black walnut
+153,604,S. Calif. black walnut,30,Black walnut
+153,605,Texas walnut,30,Black walnut
+153,606,Arizona walnut,30,Black walnut
+153,730,California sycamore,36,"Elm,ash,cottonwood"
+153,732,Arizona sycamore,36,"Elm,ash,cottonwood"
+153,991,Salt cedar,25,Red maple
+153,996,Smoketree,25,Red maple
+153,997,Russian olive,25,Red maple
+153,999,"Other, unknown",25,Red maple
+156,475,Curlleaf mtn. mahogany,10,Ponderosa pine
+156,476,Alder-Leaf mtn.mahogany,33,"Cherry,ash,yellow poplar"
+156,477,Hairy mountain-mahogany,33,"Cherry,ash,yellow poplar"
+157,755,Mesquite,10,Ponderosa pine
+157,756,W. honey mesquite,10,Ponderosa pine
+157,757,Velvet mesquite,10,Ponderosa pine
+157,758,Screwbean mesquite,10,Ponderosa pine
+158,800,Oak-deciduous,10,Ponderosa pine
+158,814,Gambel oak,10,Ponderosa pine
+158,821,Calif.(valley) wht.oak,25,Red maple
+158,919,Western soapberry,25,Red maple
+159,321,Rocky mountain maple,10,Ponderosa pine
+159,322,Bigtooth maple,10,Ponderosa pine
+159,323,Chalk maple,10,Ponderosa pine
+159,324,Vine maple,10,Ponderosa pine
+159,325,Amur maple,10,Ponderosa pine
+160,300,Acacia,25,Red maple
+160,902,New Mexico locust,10,Ponderosa pine
+160,990,"Tesota,Arizona ironwood",10,Ponderosa pine
+161,57,Redcedar/juniper,3,Black spruce
+161,58,Pinchot juniper,10,Ponderosa pine
+161,59,Redberry juniper,10,Ponderosa pine
+161,60,Common juniper,3,Black spruce
+161,61,Ashe juniper,3,Black spruce
+161,62,California juniper,10,Ponderosa pine
+161,63,Alligator juniper,10,Ponderosa pine
+161,65,Utah juniper,10,Ponderosa pine
+161,69,Oneseed juniper,10,Ponderosa pine
+162,106,Common pinyon,10,Ponderosa pine
+162,133,Singleleaf pinyon,10,Ponderosa pine
+162,134,Border pinyon,10,Ponderosa pine
+162,140,Mexican pinyon pine,10,Ponderosa pine
+162,143,Arizona pinyon pine,10,Ponderosa pine
+163,127,Gray pine,10,Ponderosa pine
+201,820,Laurel oak,29,Oaks and hickory
+202,817,Shingle oak,29,Oaks and hickory
+203,838,Live oak,29,Oaks and hickory
+204,827,Water oak,29,Oaks and hickory
+205,830,Pin oak,29,Oaks and hickory
+206,824,Blackjack oak,29,Oaks and hickory
+207,826,Chinkapin oak,10,Ponderosa pine
+208,313,Boxelder,36,"Elm,ash,cottonwood"
+209,971,Winged elm,36,"Elm,ash,cottonwood"
+209,973,Cedar elm,36,"Elm,ash,cottonwood"
+210,803,"Ariz. white oak,Gray oak",10,Ponderosa pine
+210,810,Emery oak,10,Ponderosa pine
+210,811,Engelmann oak,10,Ponderosa pine
+210,829,Mexican blue oak,10,Ponderosa pine
+210,843,Silverleaf oak,10,Ponderosa pine
+210,850,Oak-evergreen,10,Ponderosa pine
