@@ -8,7 +8,7 @@ An earlier, longer version of these notes, with details left out here: https://g
 
 ## Running it
 
-Copy both files over the ones in the `extdata` folder of the `fvsOL` package. **The new mortality equation is on. The new diameter and height equations are off**, because production growth did better on measured trees (see the FIA check below). Turn them on with the settings in the table, in `runOps` or in the FVS interface. Setting all three to "No" gives production plus the hardwood percentage and species multiplier fixes.
+Copy both files over the ones in the `extdata` folder of the `fvsOL` package. **The new mortality equation is on. The new diameter and height equations are off**, because production growth did better on measured trees (see the FIA check below). Turn them on with the settings in the table, in `runOps` or in the FVS interface. Turn all three on for stands grown from regeneration (see Young stands under Known problems). Setting all three to "No" gives production plus the hardwood percentage and species multiplier fixes.
 
 **Set `uiAcadianECO` for each stand.** Without it, the new mortality equation does no better than production. Supplying `uiAcadianSDIMAX` made almost no difference in the FIA check. Names containing v143 or v144 mark code added for this candidate.
 
@@ -106,7 +106,14 @@ December 31, 2026, through `customRun_fvsRunAcadian.R`, with FVS-NE built from h
 
 ## Known problems
 
-- **Young stands.** The FIA plots are mostly mature, so the default height growth is not settled for stands grown from regeneration. In seven made-up New Brunswick stands that start at 2 to 4 m tall, with a balsam fir site index of 15.9 m, mean height of the 100 largest trees per ha at year 50 was 10 to 14 m with the 14.4 defaults and 17 to 20 m with all three new equations. Merchantable volume at year 100 was 11 to 37% lower with the 14.4 defaults than with all three. On the 27 FIA plots where the larger trees averaged 10 m or less in height, measured height increment was higher than production predicts (0.23 to 0.36 m per year against 0.14 to 0.17).
+- **Young stands.** The defaults are supported by mostly mature FIA plots and give low volumes in stands grown from regeneration. In seven made-up New Brunswick stands that start at 2 to 4 m tall, with a balsam fir site index of 15.9 m, merchantable volume was compared with the Open Stand Model (OSM) for the same strata. The table gives the median difference from OSM. For now, turn on all three new equations for stands grown from regeneration, and set `uiAcadianJURIS`. This rests on agreement with another model, not on measured plots. The 27 FIA plots where the larger trees averaged 10 m or less in height point the same way: height increment was 0.23 to 0.36 m per year, against 0.14 to 0.17 predicted by production.
+
+| Equations | Year 30 | Year 50 | Year 70 | Year 100 |
+|:--|--:|--:|--:|--:|
+| 14.4 defaults | -62% | -40% | -31% | -28% |
+| All three, Maine setting | -58% | -19% | -7% | -1% |
+| All three, New Brunswick setting | 21% | 6% | -4% | -4% |
+
 - Stands with large hardwoods, thinned stands above all. In the six thinned Lake States stands, basal area went from 16.1 to 15.6 m² ha⁻¹ in 40 years, against 21.9 in production. These runs used all three new equations and no ecoregion, and the FIA check shows that large hardwood mortality is too high with no ecoregion. One uncut hardwood stand went from 32.6 to 31.2 m² ha⁻¹ in 50 years, against 42.9 in production.
 - The crown ratio effect in the new height equation is reversed and large. For a balsam fir 12 m tall with BAL 15 m² ha⁻¹ and site index 15 m, it gives 1.14 m per year at a crown ratio of 0.2 and 0.03 at 0.8. Production gives 0.15 and 0.19.
 - Bias in diameter increment is not settled. In the earlier test observed growth was 0.90 of predicted, and in the FIA check it was higher than predicted.
