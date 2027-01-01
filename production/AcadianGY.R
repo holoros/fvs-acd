@@ -23,6 +23,7 @@ AcadianVersionTag = "AcadianV14.4"
   # added annual tree mortality equation with multipliers for harvest, hardwood form and risk class, and beech
   # added diameter increment and height increment equations that use site index
   # added stand inputs for maximum SDI, ecoregion and jurisdiction
+  # sdi_max_weiskittel() uses percent hardwood basal area (0-100)
 
 # 12.5.1
   # added code to prevent NA summary values
@@ -3618,7 +3619,7 @@ calc_sdi_max = function(plot.data, tree.data, csi, elev, sdi.max.stand = NA_real
   ## SDI max
   # Weiskittel & Kuehne (2019) 
   sdi_max_weiskittel = function(ba.perc.hw, meansg, dbh.range, spp.div, elev, csi) {
-    sdimax = 475.2079 - 1.5908 * ba.perc.hw - 236.9051 * log(meansg) + 
+    sdimax = 475.2079 - 1.5908 * ba.perc.hw * 100 - 236.9051 * log(meansg) + 
       50.3299 * sqrt(dbh.range) + 13.5202 * spp.div + 
       0.0685 * elev - 2.8537 * sqrt(elev) + 222.7836 / csi
     
