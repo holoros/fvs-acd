@@ -10,7 +10,7 @@ An earlier, longer version of these notes, with details left out here: https://g
 
 Copy both files over the ones in the `extdata` folder of the `fvsOL` package. **The new mortality equation is on. The new diameter and height equations are off**, because production growth did better on measured trees (see the FIA check below). Turn them on with the settings in the table, in `runOps` or in the FVS interface. Turn all three on for stands grown from regeneration (see Young stands under Known problems). Setting all three to "No" gives production plus the hardwood percentage and species multiplier fixes.
 
-**Set `uiAcadianECO` for each stand.** Without it, the new mortality equation does no better than production. Supplying `uiAcadianSDIMAX` made almost no difference in the FIA check. Names containing v143 or v144 mark code added for this candidate.
+**Set `uiAcadianECO` for each stand.** Without it, the new mortality equation still predicts mortality better than production, but net basal area change is no better. Supplying `uiAcadianSDIMAX` made almost no difference in the FIA check. Names containing v143 or v144 mark code added for this candidate.
 
 | Setting in `runOps` | Use for 14.4 | If not set | What it does |
 |:--|:--|:--|:--|
@@ -87,7 +87,9 @@ Basal area change of the starting trees, m² ha⁻¹ yr⁻¹. The observed mean 
 | All three new equations | blank | 0.04 | 0.662 | 0.045 to 0.100 | |
 
 - With 8.1.8 in Maine and 5.3.1 elsewhere, new mortality beats production in Maine (-0.103 to -0.035) and New Hampshire (-0.104 to -0.014) and ties in Vermont (-0.044 to 0.062) and New York (-0.052 to 0.030).
-- Part of the gain is two errors canceling. Every version grows diameter too slowly (observed mean 0.24 cm per year, predicted 0.17 to 0.20, on 198 of the plots), so predicting too few deaths improves basal area. Code 5.3.1 gets total deaths right but has a higher RMSE than 8.1.8.
+- The gain comes from mortality. Scored on basal area lost to mortality alone, RMSE was 0.338 with new mortality (ecoregion by state) and 0.390 in production (difference -0.069 to -0.035). It was 0.359 with no ecoregion (-0.049 to -0.013). Using the observed mean for every plot gives 0.377, so production does worse than a constant rate. AUC, the chance that a tree that died was given a higher risk than one that lived, was 0.683 against 0.575.
+- Every version underpredicts net change because diameter growth is too slow: basal area growth of surviving trees was 0.81 observed and 0.60 to 0.61 predicted. That is why an ecoregion code that predicts too few deaths (8.1.8 everywhere) scores best on net change.
+- Assuming a site index of 40 or 65 ft in place of 50 did not change the ranking (198 plots; new mortality minus production -0.070 and -0.068).
 - On the same 198 plots, RMSE was 0.570 in production, 0.502 with the ecoregion alone, and 0.501 with ecoregion and maximum SDI. Adding the new diameter equation raised it to 0.549, and all three gave 0.546.
 - For hardwoods over 30 cm, predicted deaths are 1.02 of observed (0.85 to 1.25) with 8.1.8 and 1.30 (1.10 to 1.59) with no ecoregion.
 - Measured height increment rises with crown ratio, from 0.12 m per year at 20% or less to 0.20 above 60%. The new height equation falls from 0.40 to 0.07. Production rises from 0.12 to 0.16.
@@ -106,11 +108,13 @@ December 31, 2026, through `customRun_fvsRunAcadian.R`, with FVS-NE built from h
 
 ## Known problems
 
-- **Young stands.** The defaults are supported by mostly mature FIA plots and give low volumes in stands grown from regeneration. In seven made-up New Brunswick stands that start at 2 to 4 m tall, with a balsam fir site index of 15.9 m, merchantable volume was compared with the Open Stand Model (OSM) for the same strata. The table gives the median difference from OSM. For now, turn on all three new equations for stands grown from regeneration, and set `uiAcadianJURIS`. This rests on agreement with another model, not on measured plots. The 27 FIA plots where the larger trees averaged 10 m or less in height point the same way: height increment was 0.23 to 0.36 m per year, against 0.14 to 0.17 predicted by production.
+- **Young stands.** The FIA plots are mostly mature. In stands grown from regeneration the defaults give low heights and volumes, and the production height equation is the reason. Seven made-up New Brunswick stands that start at 2 to 4 m tall, with a balsam fir site index of 15.9 m, were compared with the Open Stand Model (OSM) for the same strata. The table gives the median difference in merchantable volume from OSM. For now, turn on all three new equations for stands grown from regeneration, and set `uiAcadianJURIS`. This rests mainly on agreement with another model. Two other results point the same way. In the balsam fir stand, which starts 4 m tall, top height at projection year 40 was 15 to 16 m with the new height equation and 11 m with production. On the 27 FIA plots where the larger trees averaged 10 m or less in height, height increment was 0.23 to 0.36 m per year, against 0.14 to 0.17 predicted by production. The new diameter equation matters mostly before year 50, and its volumes there are the least certain.
 
 | Equations | Year 30 | Year 50 | Year 70 | Year 100 |
 |:--|--:|--:|--:|--:|
-| 14.4 defaults | -62% | -40% | -31% | -28% |
+| Production equations | -56% | -39% | -41% | -38% |
+| New mortality (14.4 defaults) | -62% | -40% | -31% | -28% |
+| New mortality and height | -37% | -5% | -3% | 1% |
 | All three, Maine setting | -58% | -19% | -7% | -1% |
 | All three, New Brunswick setting | 21% | 6% | -4% | -4% |
 
