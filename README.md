@@ -33,6 +33,10 @@ Two analyses were moved off `main` on December 31, 2026. They are kept in the re
 
 Research versions 12.11 to 14.1 were not adopted. The changelog says where to find them.
 
+## Related data
+
+[Site index map for the Acadian region](https://doi.org/10.5281/zenodo.24972641), December 8, 2026: a 30 m map of predicted site index (dominant tree height at base age 50, in meters). It has not been checked against independent site index measurements. Production FVS-ACD does not need it.
+
 ## Data policy
 
 FIA true plot coordinates, tree lists keyed to plots, and proprietary industry inventories are never committed.
