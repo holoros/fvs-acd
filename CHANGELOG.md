@@ -1,54 +1,90 @@
-# FVS-ACD candidate model: version notes
+# FVS-ACD 14.4 candidate: version notes
 
-This branch holds only the candidate for review: the two model files in `production/` and these notes. The files identify themselves as AcadianV14.4. They are unchanged from https://github.com/holoros/fvs-acd/tree/production/14.4, where the full development changelog is kept.
+This branch holds only the two model files for review, in `production/`, and these notes. 14.4 adds new mortality, diameter increment and height increment equations to production 12.5.1 (December 11, 2026, https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface/commit/4ab4d53a9e37f2785110294c9547dcbe7b588888).
 
-- Starting point: production 12.5.1 as of November 21, 2026, https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface/commit/f53216b3aeec6f699b2a7896e424e88536f776d6
-- Code differences from that starting point: https://github.com/holoros/fvs-acd/compare/5f80558...CandidateModel
+All code changes from that version: https://github.com/holoros/fvs-acd/compare/d5f6ac4b44e2df53c403a4631f1be9604904a4de...CandidateModel
 
 ## Running it
 
-Copy both files over the ones in the `fvsOL` `extdata` folder. **The new equations are off until you turn them on.** With the first three settings at "No" and `uiAcadianSDIMAX` blank, the model gives the same output as the starting point.
+Copy both files over the ones in the `extdata` folder of the `fvsOL` package. **The new equations are off until you turn them on.** They can also be set in the FVS interface. Names containing v143 or v144 mark code added for this candidate.
 
-| Setting in `runOps` | Value for the candidate | What it does |
-|:--|:--|:--|
-| `uiAcadianTreeMort143` | "Yes" (file default "No") | new annual mortality equation for each tree, in place of the stand mortality event |
-| `uiAcadianDG143` | "Yes" (file default "No") | new diameter increment equation |
-| `uiAcadianDHT143` | "Yes" (file default "No") | new height increment equation |
-| `uiAcadianMortHarvestV144`, `uiAcadianMortHwclassV144`, `uiAcadianMortBeechV144` | "Yes" (file default) | mortality multipliers for years since harvest, hardwood form and risk class, and beech by DBH; they act only with the new mortality equation |
-| `uiAcadianSDIMAX` | stand maximum SDI, trees per ha at 25.4 cm | replaces the Weiskittel and Kuehne (2019) equation; blank uses that equation |
-| `uiAcadianECO` | CEC Level 3 ecoregion code, for example "8.1.8" | regional adjustment to mortality; blank applies none |
-| `uiAcadianJURIS` | "ME", "NB", "NS", "PE" or "QC" | regional adjustment to diameter increment and the multipliers; blank uses Maine |
+| Setting in `runOps` | Use for 14.4 | If not set | What it does |
+|:--|:--|:--|:--|
+| `uiAcadianTreeMort143` | "Yes" | "No" | annual mortality equation for each tree, in place of the stand mortality event |
+| `uiAcadianDG143` | "Yes" | "No" | diameter increment equation |
+| `uiAcadianDHT143` | "Yes" | "No" | height increment equation |
+| `uiAcadianMortHarvestV144` | "Yes" | "Yes" | mortality multiplier for years since harvest |
+| `uiAcadianMortHwclassV144` | "Yes" | "Yes" | mortality multiplier for hardwood form and risk class |
+| `uiAcadianMortBeechV144` | "Yes" | "Yes" | mortality multiplier for beech by DBH |
+| `uiAcadianSDIMAX` | stand maximum SDI, trees per ha at 25.4 cm | blank | replaces the Weiskittel and Kuehne (2019) equation; blank or an invalid value uses that equation |
+| `uiAcadianECO` | CEC Level 3 ecoregion code, such as "8.1.8" | blank | regional adjustment to mortality; blank or an unknown code applies none |
+| `uiAcadianJURIS` | "ME", "NB", "NS", "PE" or "QC" | blank | regional adjustment to diameter increment and the multipliers; blank or an unknown code uses Maine |
 
-The new diameter and height equations read the stand site index in the FVS input as environmental site index (ESI). Climate site index (CSI) in that field is not what they were fit to.
+The multipliers act only with the new mortality equation. The diameter and height equations use the stand site index in the FVS input, so no outside data are needed. They were fit to environmental site index (ESI), not climate site index (CSI). On 525 Seven Islands plots, running with ESI in place of CSI changed basal area at year 100 by 0.04 m² ha⁻¹ (95% bootstrap interval -0.09 to 0.15).
 
-## What changed
+## Equations
 
-- Mortality: an annual probability for each tree from species, DBH, basal area in larger trees and ecoregion. The production stand event fires only above a set probability, so closed stands lost too little basal area.
-- Diameter and height increment: refit on the regional remeasurement data with site index, and for diameter also relative density and jurisdiction.
-- Mortality multipliers for harvest, hardwood class and beech.
-- Ingrowth equations are unchanged from production.
+Coefficients are in `AcadianGY.R` beside each function. DBH and D are in cm, height in m, basal area in larger trees (BAL) in m² per ha, crown ratio (CR) is a proportion, SI is site index in m, and RD is plot relative density.
 
-## Test results
+**Mortality**, `tree_hazard_v143()`. Annual survival is exp(-h), multiplied by the production thinning, budworm and hardwood modifiers, where
 
-All runs went through `customRun_fvsRunAcadian.R` inside FVS on remeasured plots not used in fitting. The table compares the new mortality, diameter and height equations with production 12.5.1, with ingrowth off. RMSE is for annual change in stand basal area; the interval is the paired 95% bootstrap interval of the difference.
+ln(h) = b0 + b1 ln(D) + b2 D + b3 BAL / ln(D + 1) + bQ Q(D) + ecoregion + bL ln(5)
 
-| Test plots | Plots | RMSE, new (m² ha⁻¹ yr⁻¹) | RMSE, production (m² ha⁻¹ yr⁻¹) | Interval of the difference |
+b0 varies by species. b1 and b2 vary by species group (spruce and fir, other softwoods, intolerant hardwoods, other hardwoods). Q(D) is a curve in DBH for spruce and fir only. D is at least 9.1. The last term sets the remeasurement interval to 5 years. The three multipliers apply to h. The FVS species mortality multiplier (`mort.mult`) applies as in production. The hardwood class multiplier reads form and risk from the FVS special tree status code (10 times form, plus risk), so it acts only on hardwoods that have one.
+
+**Diameter increment**, `ddbh_v143()`
+
+ln(dDBH) = a + b1 ln(D) + c D + b2 ln(CR) + b3 ln(softwood BAL + 0.1) + b4 hardwood BAL + b5 ln(SI) + b6 RD + b7 RD ln(SI) + jurisdiction
+
+a and c vary by species and b5 by species group. New Brunswick and Prince Edward Island also have their own crown ratio slopes. The production modifiers and plot basal area limit still apply.
+
+**Height increment**, `dht_v143()`, for trees 5 m and taller
+
+ln(dHT) = a + b1 ln(height) + c height + b2 CR + b3 BAL + b4 ln(SI)
+
+a and c vary by species and b4 by species group. Trees below 5 m use the production equation. Neither increment equation has a realistic upper limit: the code stops only at about 20 m and 20 cm per year. In the test runs height increment reached 1.1 m per year at most, but the equation gives 3.1 m for a balsam fir 5 m tall with a crown ratio of 0.2, BAL 20 m² ha⁻¹ and site index 15 m.
+
+**Maximum SDI.** `sdi_max_weiskittel()` now uses hardwood basal area in percent (0-100), as the publication intended.
+
+Ingrowth equations are unchanged.
+
+## Accuracy on remeasured plots
+
+The plots were not used in fitting. Runs went through `customRun_fvsRunAcadian.R` in FVS with ingrowth off. RMSE is for annual change in stand basal area (m² ha⁻¹ yr⁻¹), and the interval is the paired 95% bootstrap interval of the difference. The new equations were run without the three multipliers.
+
+| Plots | Number | RMSE, new equations | RMSE, production | Interval of the difference |
 |:--|--:|--:|--:|:--|
 | Acadian region, 5 to 15 years | 1,669 | 0.8037 | 0.8774 | -0.0936 to -0.0521 |
 | Acadian region, 20 years or more | 599 | 0.4659 | 0.4939 | -0.0530 to -0.0031 |
 | NY, NH and MA, 5 to 15 years | 766 | 0.4305 | 0.4881 | -0.1009 to -0.0234 |
-| NY, NH and MA, long intervals | 578 | 0.2574 | 0.3376 | -0.1055 to -0.0569 |
+| NY, NH and MA, 20 years or more | 578 | 0.2574 | 0.3376 | -0.1055 to -0.0569 |
 
-Adding the three multipliers changed little: on the 599 long-interval Acadian plots RMSE went from 0.4659 to 0.4677 (interval 0.0010 to 0.0028), with the loss coming from the beech multiplier in New Brunswick and Prince Edward Island.
+Adding the multipliers raised RMSE on the 599 long interval Acadian plots from 0.4659 to 0.4677 (interval 0.0010 to 0.0028). The beech multiplier in New Brunswick and Prince Edward Island caused the increase. The hardwood class multiplier had no effect in those runs because of an error, now fixed (see the checks below).
+
+These results are from https://github.com/holoros/fvs-acd/blob/production/14.4/CHANGELOG.md. They were run before four changes now in the files: the December 11 production fixes, the hardwood percentage, the use of the production height equation below 5 m, and the hardwood class fix. They have not been rerun.
+
+## Checks on the files in this branch
+
+December 31, 2026, through `customRun_fvsRunAcadian.R`, with FVS-NE built from https://github.com/USDAForestService/ForestVegetationSimulator. The 17 runs were the five in the FVS-NE test file `net01.key`, and six Lake States stands from `FVS_Data.db.default` run as FVS-NE stands for 50 years, each uncut and thinned to 70 ft² per acre. The Lake States stands show whether the model behaves, not how accurate it is.
+
+- All 17 runs finished without errors, with the new equations on and off.
+- Mortality does not stop with the new equations. In the same 12 Lake States runs (six stands, uncut and thinned), trees per acre fell in all 60 ten-year periods. With the new equations off they did not fall in 18 of the 60.
+- With the new equations off and before the hardwood percentage change, output matched production exactly.
+- The hardwood percentage change moved basal area by 0.9 m² ha⁻¹ at most.
+- Without the 5 m limit, the new height equation gave trees under 2 m tall a mean height increment of 5.3 m per year, against 0.06 m from the production equation.
+- The hardwood class multiplier was 1 for every tree, because the code read the wrong column for form and risk. It now acts. In the six uncut Lake States stands, with form 6 and risk 3 assigned to five hardwood species as a test, basal area after 10 years was 0.3 to 3.2 m² ha⁻¹ lower than without the multiplier. Stands without codes, and production settings, did not change.
+- Ingrowth, budworm, each jurisdiction code, and invalid values for the last three settings in the table ran without errors. A value given for one stand changed only that stand.
+- January 1, 2027: the code was rewritten to the production style: species lookups in the `calc_*` functions, plain coefficients passed to the equation functions, and parameter tables in their own commit. Output matched the earlier candidate files exactly in 11 settings on the Lake States stands and in the harvest runs. An unused years-since-cut term was removed.
 
 ## Known problems
 
-- Diameter growth of surviving trees is overpredicted: observed growth is 0.90 of predicted.
-- Self-thinning is too steep in stands that start as balsam fir or spruce.
-- Height increment is underpredicted in New Brunswick (0.078 m yr⁻¹) and Prince Edward Island (0.124 m yr⁻¹), and overpredicted in Quebec (0.030 m yr⁻¹).
-- The harvest and hardwood class multipliers have not been tested on independent plots outside Maine.
-
-## Not yet in these files
-
-- Midgard commit https://github.com/MidgardNaturalResources/ForestVegetationSimulator-Interface/commit/4ab4d53a9e37f2785110294c9547dcbe7b588888 (December 11, 2026): the hardwood modifier fixes and the crown ratio sign change in the runner. A comparison with current production will include those differences.
-- The hardwood percentage correction to the Weiskittel and Kuehne (2019) maximum SDI equation. `calc_sdi_max()` still passes a proportion, so it affects any run with `uiAcadianSDIMAX` blank.
+- The FVS `MORTMULT` keyword did not change results in a 15-year test of one stand, in production or with the new equations. FVS passed AcadianGY a multiplier of 1. The cause was not traced.
+- Stands with large hardwoods, thinned stands above all. In the six thinned Lake States stands, basal area went from 16.1 to 15.6 m² ha⁻¹ in 40 years, against 21.9 in production. The new mortality equation causes this. Hardwood mortality rises with DBH above about 20 cm, so stands with a few large trees lose about what they grow. One uncut hardwood stand also went from 32.6 to 31.2 m² ha⁻¹ in 50 years, against 42.9 in production.
+- Height increment falls as crown ratio rises, which is the reverse of what is expected for an individual tree, and the effect is large. For a balsam fir 12 m tall with BAL 15 m² ha⁻¹ and site index 15 m, height increment is 1.14 m per year at a crown ratio of 0.2 and 0.03 at 0.8. Production gives 0.15 and 0.19.
+- Diameter increment of surviving trees is overpredicted. Observed growth is 0.90 of predicted.
+- Stands that start as balsam fir or spruce self-thin too steeply.
+- Height increment is underpredicted in New Brunswick (0.078 m per year) and Prince Edward Island (0.124 m per year) and overpredicted in Quebec (0.030 m per year).
+- Mortality of trees below 10 cm DBH has not been tested, because the fitting data have none.
+- The hardwood class multiplier has not been tested on independent plots in FVS, since it did not act in the earlier runs. Production already adjusts hardwood survival for form class, and both adjustments now apply to the same trees, so form may be counted twice.
+- The harvest multiplier has not been tested on independent plots outside Maine, and it varies sharply from year to year. In Maine after a light removal it is 4.81 in year 4 and 0.21 in year 7. The average over 20 years is close to 1.
+- Young stands grow much faster with the New Brunswick setting than with the Maine default. In seven made-up test stands that start at 2,500 trees per ha and 1.5 to 4.5 cm DBH, basal area at year 20 was 19 to 27 m² ha⁻¹ with New Brunswick and 12 to 16 with Maine. By year 100 the two were within 4 m² ha⁻¹. Set `uiAcadianJURIS` for any stand outside Maine.
