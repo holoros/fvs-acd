@@ -24,27 +24,29 @@ The multipliers act only with the new mortality equation. The diameter and heigh
 
 ## Equations
 
-Coefficients are in `AcadianGY.R` beside each function. DBH and D are in cm, height in m, basal area in larger trees (BAL) in m² per ha, crown ratio (CR) is a proportion, SI is site index in m, and RD is plot relative density.
+Coefficients have the same names here and in `AcadianGY.R`. Those ending in .spp vary by species, .sg by species group, .jur by jurisdiction, and .eco by ecoregion. DBH and D are in cm, height in m, basal area in larger trees (BAL) in m² per ha, crown ratio (CR) is a proportion, SI is site index in m, and RD is plot relative density.
 
 **Mortality**, `tree_hazard_v143()`. Annual survival is exp(-h), multiplied by the production thinning, budworm and hardwood modifiers, where
 
-ln(h) = b0 + b1 ln(D) + b2 D + b3 BAL / ln(D + 1) + bQ Q(D) + ecoregion + bL ln(5)
+ln(h) = b0.spp + b1.sg ln(D) + b2.sg D + b3 BAL / ln(D + 1) + b4.sg Q(D) + b.eco + b5 ln(5)
 
-b0 varies by species. b1 and b2 vary by species group (spruce and fir, other softwoods, intolerant hardwoods, other hardwoods). Q(D) is a curve in DBH for spruce and fir only. D is at least 9.1. The last term sets the remeasurement interval to 5 years. The three multipliers apply to h. The FVS species mortality multiplier (`mort.mult`) applies as in production. The hardwood class multiplier reads form and risk from the FVS special tree status code (10 times form, plus risk), so it acts only on hardwoods that have one.
+The species groups are spruce and fir, other softwoods, intolerant hardwoods, and other hardwoods. Q(D) is a curve in DBH for spruce and fir only. D is at least 9.1. The last term sets the remeasurement interval to 5 years. The three multipliers apply to h. The FVS species mortality multiplier (`mort.mult`) applies as in production. The hardwood class multiplier reads form and risk from the FVS special tree status code (10 times form, plus risk), so it acts only on hardwoods that have one.
 
 **Diameter increment**, `ddbh_v143()`
 
-ln(dDBH) = a + b1 ln(D) + c D + b2 ln(CR) + b3 ln(softwood BAL + 0.1) + b4 hardwood BAL + b5 ln(SI) + b6 RD + b7 RD ln(SI) + jurisdiction
+ln(dDBH) = b0.spp + b1 ln(D) + b2.spp D + (b3 + b3.jur) ln(CR) + b4 ln(softwood BAL + 0.1) + b5 hardwood BAL + (b6.sg + b7 RD) ln(SI) + b8 RD + b0.jur
 
-a and c vary by species and b5 by species group. New Brunswick and Prince Edward Island also have their own crown ratio slopes. The production modifiers and plot basal area limit still apply.
+The production modifiers and plot basal area limit still apply.
 
 **Height increment**, `dht_v143()`, for trees 5 m and taller
 
-ln(dHT) = a + b1 ln(height) + c height + b2 CR + b3 BAL + b4 ln(SI)
+ln(dHT) = b0.spp + b1 ln(height) + b2.spp height + b3 CR + b4 BAL + b5.sg ln(SI)
 
-a and c vary by species and b4 by species group. Trees below 5 m use the production equation. Neither increment equation has a realistic upper limit: the code stops only at about 20 m and 20 cm per year. In the test runs height increment reached 1.1 m per year at most, but the equation gives 3.1 m for a balsam fir 5 m tall with a crown ratio of 0.2, BAL 20 m² ha⁻¹ and site index 15 m.
+Trees below 5 m use the production equation. Neither increment equation has a realistic upper limit: the code stops only at about 20 m and 20 cm per year. In the test runs height increment reached 1.5 m per year at most, but the equation gives 3.1 m for a balsam fir 5 m tall with a crown ratio of 0.2, BAL 20 m² ha⁻¹ and site index 15 m.
 
 **Maximum SDI.** `sdi_max_weiskittel()` now uses hardwood basal area in percent (0-100), as the publication intended.
+
+**Species multipliers.** `BAIMULT`, `HTGMULT` and `MORTMULT` had no effect in production. `fvsRunAcadian()` stored the current values in the global environment but built the tree list from a local copy made before FVS processed the keywords. The tree list now uses the current values. Runs without these keywords do not change.
 
 Ingrowth equations are unchanged.
 
@@ -63,24 +65,45 @@ Adding the multipliers raised RMSE on the 599 long interval Acadian plots from 0
 
 These results are from https://github.com/holoros/fvs-acd/blob/production/14.4/CHANGELOG.md. They were run before four changes now in the files: the December 11 production fixes, the hardwood percentage, the use of the production height equation below 5 m, and the hardwood class fix. They have not been rerun.
 
+## Check against public US Forest Service FIA remeasurements
+
+January 1, 2027. These are the current files. The data are the Rhode Island plots in https://github.com/hunter-stanke/rFIA (`data/fiaRI.rda`, commit 7166c07): 89 remeasured intervals at 58 locations, fully forested, with no cutting recorded and 3,101 trees. Each ran through `customRun_fvsRunAcadian.R` with ingrowth off, using measured height, crown ratio and FIA site index. Rhode Island is outside the Acadian region and its plots are mostly oak and red maple, so this is a test of behavior. Intervals are 95% bootstrap intervals by plot location.
+
+| Measure | Observed | New equations | Production |
+|:--|--:|--:|--:|
+| Deaths, all trees | 275 | 289 | 112 |
+| Deaths, hardwoods over 30 cm DBH (498 trees) | 20 | 50 | 13 |
+| Change in basal area, m² ha⁻¹ yr⁻¹ | 0.18 | -0.03 | 0.42 |
+| DBH increment, hardwoods, cm per year | 0.20 | 0.20 | 0.23 |
+| DBH increment, softwoods, cm per year | 0.25 | 0.25 | 0.26 |
+| Height increment at crown ratio 0.2 or less, m per year | 0.09 | 0.40 | 0.16 |
+| Height increment at crown ratio over 0.5, m per year | 0.20 | 0.09 | 0.22 |
+
+- Total mortality is much closer with the new equation: predicted deaths are 1.05 of observed (0.89 to 1.27), against 0.41 (0.29 to 0.56) in production.
+- The new equation kills too many large hardwoods, 2.5 times observed (1.5 to 5.4).
+- RMSE of basal area change is 0.54 with the new equations and 0.63 in production (difference -0.24 to 0.07), so the two are not separated.
+- The new height equation does worse than production. RMSE of height increment is higher by 0.014 m per year (0.002 to 0.025). Using the production height equation with the new mortality and diameter equations leaves the basal area result unchanged.
+
+One of these plots was also projected for 200 years with ingrowth on. Basal area leveled off at 39 m² ha⁻¹ with the new equations. In production it rose from 28 to 59 and was still rising.
+
 ## Checks on the files in this branch
 
 December 31, 2026, through `customRun_fvsRunAcadian.R`, with FVS-NE built from https://github.com/USDAForestService/ForestVegetationSimulator. The 17 runs were the five in the FVS-NE test file `net01.key`, and six Lake States stands from `FVS_Data.db.default` run as FVS-NE stands for 50 years, each uncut and thinned to 70 ft² per acre. The Lake States stands show whether the model behaves, not how accurate it is.
 
 - All 17 runs finished without errors, with the new equations on and off.
-- Mortality does not stop with the new equations. In the same 12 Lake States runs (six stands, uncut and thinned), trees per acre fell in all 60 ten-year periods. With the new equations off they did not fall in 18 of the 60.
+- Mortality does not stop with the new equations. In the same 12 Lake States runs (six stands, uncut and thinned), stems per acre fell in all 60 ten-year periods. With the new equations off they did not fall in 18 of the 60.
 - With the new equations off and before the hardwood percentage change, output matched production exactly.
 - The hardwood percentage change moved basal area by 0.9 m² ha⁻¹ at most.
 - Without the 5 m limit, the new height equation gave trees under 2 m tall a mean height increment of 5.3 m per year, against 0.06 m from the production equation.
 - The hardwood class multiplier was 1 for every tree, because the code read the wrong column for form and risk. It now acts. In the six uncut Lake States stands, with form 6 and risk 3 assigned to five hardwood species as a test, basal area after 10 years was 0.3 to 3.2 m² ha⁻¹ lower than without the multiplier. Stands without codes, and production settings, did not change.
+- Stands with no site index, a site index of 0, no trees, one tree, or no heights and crown ratios ran without errors.
 - Ingrowth, budworm, each jurisdiction code, and invalid values for the last three settings in the table ran without errors. A value given for one stand changed only that stand.
 - January 1, 2027: the code was rewritten to the production style: species lookups in the `calc_*` functions, plain coefficients passed to the equation functions, and parameter tables in their own commit. Output matched the earlier candidate files exactly in 11 settings on the Lake States stands and in the harvest runs. An unused years-since-cut term was removed.
 
 ## Known problems
 
-- The FVS `MORTMULT` keyword did not change results in a 15-year test of one stand, in production or with the new equations. FVS passed AcadianGY a multiplier of 1. The cause was not traced.
-- Stands with large hardwoods, thinned stands above all. In the six thinned Lake States stands, basal area went from 16.1 to 15.6 m² ha⁻¹ in 40 years, against 21.9 in production. The new mortality equation causes this. Hardwood mortality rises with DBH above about 20 cm, so stands with a few large trees lose about what they grow. One uncut hardwood stand also went from 32.6 to 31.2 m² ha⁻¹ in 50 years, against 42.9 in production.
-- Height increment falls as crown ratio rises, which is the reverse of what is expected for an individual tree, and the effect is large. For a balsam fir 12 m tall with BAL 15 m² ha⁻¹ and site index 15 m, height increment is 1.14 m per year at a crown ratio of 0.2 and 0.03 at 0.8. Production gives 0.15 and 0.19.
+- Stands with large hardwoods, thinned stands above all. In the six thinned Lake States stands, basal area went from 16.1 to 15.6 m² ha⁻¹ in 40 years, against 21.9 in production. The new mortality equation causes this, and the FIA check above shows the same problem on measured trees. Hardwood mortality rises with DBH above about 20 cm, so stands with a few large trees lose about what they grow. One uncut hardwood stand also went from 32.6 to 31.2 m² ha⁻¹ in 50 years, against 42.9 in production.
+- Height increment falls as crown ratio rises, which is the reverse of what is expected for an individual tree, and the effect is large. For a balsam fir 12 m tall with BAL 15 m² ha⁻¹ and site index 15 m, height increment is 1.14 m per year at a crown ratio of 0.2 and 0.03 at 0.8. Production gives 0.15 and 0.19. Measured increment in the FIA check rises with crown ratio.
 - Diameter increment of surviving trees is overpredicted. Observed growth is 0.90 of predicted.
 - Stands that start as balsam fir or spruce self-thin too steeply.
 - Height increment is underpredicted in New Brunswick (0.078 m per year) and Prince Edward Island (0.124 m per year) and overpredicted in Quebec (0.030 m per year).
