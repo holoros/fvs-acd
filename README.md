@@ -26,10 +26,10 @@ Version 14.4 is under review and is not production code. The two model files and
 | `CLAUDE.md` | rules for AI assistants working on this code |
 | `CITATION.cff` | citation record |
 
-Two analyses are kept at the tag [analyses-2026-12](https://github.com/holoros/fvs-acd/tree/analyses-2026-12):
+Two analyses were moved off `main` on December 31, 2026. They are kept in the repository history:
 
-- [Seven Islands comparison](https://github.com/holoros/fvs-acd/tree/analyses-2026-12/benchmarks/seven_islands_100yr_20261203): summary results and code for a 100 year comparison of growth models on Seven Islands land
-- [Regional evaluation](https://github.com/holoros/fvs-acd/tree/analyses-2026-12/evaluation/2026-11-regional): code for the November 2026 comparison with remeasured plots
+- [Seven Islands comparison](https://github.com/holoros/fvs-acd/tree/e41920b4d8025aabf2ca2dda08532c77483b7004/benchmarks/seven_islands_100yr_20261203): summary results and code for a 100 year comparison of growth models on Seven Islands land
+- [Regional evaluation](https://github.com/holoros/fvs-acd/tree/e41920b4d8025aabf2ca2dda08532c77483b7004/evaluation/2026-11-regional): code for the November 2026 comparison with remeasured plots
 
 Research versions 12.11 to 14.1 were not adopted. The changelog says where to find them.
 

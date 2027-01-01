@@ -32,7 +32,7 @@ A comparison on October 16, 2026 used 19 sets of remeasured plots. Version 14.1 
 
 ## Repository changes
 
-December 31, 2026. `production/` updated to the December 11 release. `CLAUDE.md` combined with the rules of the FVS interface repository. The candidate model has its own branch. The Seven Islands comparison and the regional evaluation moved to the tag [analyses-2026-12](https://github.com/holoros/fvs-acd/tree/analyses-2026-12).
+December 31, 2026. `production/` updated to the December 11 release. `CLAUDE.md` combined with the rules of the FVS interface repository. The candidate model has its own branch. The Seven Islands comparison and the regional evaluation were removed from `main`; they are kept at [commit e41920b](https://github.com/holoros/fvs-acd/tree/e41920b4d8025aabf2ca2dda08532c77483b7004).
 
 November 3, 2026. `main` now holds only the production model, its documentation, and these notes. The 14.1 research files moved to tag `research-14.1`. `CLAUDE.md` collects Ben Rice's rules for AI assistants.
 
