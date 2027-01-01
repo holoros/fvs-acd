@@ -37,6 +37,11 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
  
 
  
+  # A stand input is one value for all stands or a vector named by stand id
+  stand_input = function(x, stand.id) {
+    if (is.null(names(x))) x[1] else x[stand.id]
+  }
+
   # Convert Shiny app selections using make_ops()
   if(!is.null(runOps)){
  
@@ -49,7 +54,13 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
                    sbw.cdef = runOps$uiAcadianSBWCDEF,
                    sbw.yr = runOps$uiAcadianSBW.YR,
                    sbw.dur = runOps$uiAcadianSBW.DUR,
-                   use.vol = runOps$uiAcadianVolume == 'Acadian')
+                   use.vol = runOps$uiAcadianVolume == 'Acadian',
+                   use.treemort.v143 = dplyr::coalesce(runOps$uiAcadianTreeMort143, 'No'),
+                   use.dg.v143 = dplyr::coalesce(runOps$uiAcadianDG143, 'No'),
+                   use.dht.v143 = dplyr::coalesce(runOps$uiAcadianDHT143, 'No'),
+                   use.mort.harvest.v144 = dplyr::coalesce(runOps$uiAcadianMortHarvestV144, 'Yes'),
+                   use.mort.hwclass.v144 = dplyr::coalesce(runOps$uiAcadianMortHwclassV144, 'Yes'),
+                   use.mort.beech.v144 = dplyr::coalesce(runOps$uiAcadianMortBeechV144, 'Yes'))
   
     }else{
     # make ops will use all defaults
@@ -214,6 +225,12 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
     stdInfo = fvsGetEventMonitorVariables(c("site","year","cendyear","elev"))
     std.id  = fvsGetStandIDs()
     
+    # Stand inputs
+    stand.id = trimws(std.id[['standid']])
+    .GlobalEnv$ops$sdi.max.stand = suppressWarnings(as.numeric(stand_input(c(runOps$uiAcadianSDIMAX, NA), stand.id)))
+    .GlobalEnv$ops$eco.l3 = as.character(stand_input(c(runOps$uiAcadianECO, NA), stand.id))
+    .GlobalEnv$ops$juris = toupper(trimws(as.character(stand_input(c(runOps$uiAcadianJURIS, NA), stand.id))))
+    
     # CSI
     csi = fvsGetEventMonitorVariables("csi")
     if (is.na(csi)) {
@@ -229,6 +246,8 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
                                 elev = elev, 
                                 region = 'ME')
     
+    .GlobalEnv$stand$esi = as.numeric(stdInfo[['site']]) * FTtoM   # site index (m)
+    
      if(!exists('stand')){
        cat("\n=== !!!!!!!!! stand object failed !!!!!!!!! ===\n")
      }else{
@@ -241,7 +260,7 @@ fvsRunAcadian <- function(runOps=NULL, logfile='Acadian.log', autoload.model=TRU
      
      
     #set/reset THINMOD based on pre and post event monitor variables
-    if (ops$use.thin.mod == TRUE)
+    if (ops$use.thin.mod == TRUE | (ops$use.treemort.v143 == TRUE & ops$use.mort.harvest.v144 == TRUE))
     {
       thinning = fvsGetEventMonitorVariables(c("bba","aba","badbh","aadbh","rtpa"))
       if (thinning["rtpa"] > 0) {
@@ -481,6 +500,12 @@ cat ("in uiAcadian uiAcadianVolume=",
               fvsRun$uiCustomRunOps$uiAcadianSBW.YR   = "2020"
   if (is.null(fvsRun$uiCustomRunOps$uiAcadianSBW.DUR))
               fvsRun$uiCustomRunOps$uiAcadianSBW.DUR  = "10"
+  for (i in c('uiAcadianTreeMort143', 'uiAcadianDG143', 'uiAcadianDHT143'))
+    if (is.null(fvsRun$uiCustomRunOps[[i]])) fvsRun$uiCustomRunOps[[i]] = 'No'
+  for (i in c('uiAcadianMortHarvestV144', 'uiAcadianMortHwclassV144', 'uiAcadianMortBeechV144'))
+    if (is.null(fvsRun$uiCustomRunOps[[i]])) fvsRun$uiCustomRunOps[[i]] = 'Yes'
+  for (i in c('uiAcadianSDIMAX', 'uiAcadianECO', 'uiAcadianJURIS'))
+    if (is.null(fvsRun$uiCustomRunOps[[i]])) fvsRun$uiCustomRunOps[[i]] = ''
   list(
     myRadioGroup("uiAcadianIngrowth", "Simulate ingrowth:",
       c("Yes","No"),selected=fvsRun$uiCustomRunOps$uiAcadianIngrowth),
@@ -501,6 +526,24 @@ cat ("in uiAcadian uiAcadianVolume=",
     myInlineTextInput("uiAcadianSBW.YR","Defoliation start year:",
                fvsRun$uiCustomRunOps$uiAcadianSBW.YR),
     myInlineTextInput("uiAcadianSBW.DUR","Defoliation duration (years):",
-               fvsRun$uiCustomRunOps$uiAcadianSBW.DUR)
+               fvsRun$uiCustomRunOps$uiAcadianSBW.DUR),
+    myRadioGroup('uiAcadianTreeMort143', 'Candidate tree mortality equation:',
+      c('Yes','No'),selected=fvsRun$uiCustomRunOps$uiAcadianTreeMort143),
+    myRadioGroup('uiAcadianDG143', 'Candidate diameter increment equation:',
+      c('Yes','No'),selected=fvsRun$uiCustomRunOps$uiAcadianDG143),
+    myRadioGroup('uiAcadianDHT143', 'Candidate height increment equation:',
+      c('Yes','No'),selected=fvsRun$uiCustomRunOps$uiAcadianDHT143),
+    myRadioGroup('uiAcadianMortHarvestV144', 'Post-harvest mortality multiplier:',
+      c('Yes','No'),selected=fvsRun$uiCustomRunOps$uiAcadianMortHarvestV144),
+    myRadioGroup('uiAcadianMortHwclassV144', 'Hardwood form and risk mortality multiplier:',
+      c('Yes','No'),selected=fvsRun$uiCustomRunOps$uiAcadianMortHwclassV144),
+    myRadioGroup('uiAcadianMortBeechV144', 'Beech mortality multiplier:',
+      c('Yes','No'),selected=fvsRun$uiCustomRunOps$uiAcadianMortBeechV144),
+    myInlineTextInput('uiAcadianSDIMAX','Stand maximum SDI (trees per ha; blank = equation):',
+               fvsRun$uiCustomRunOps$uiAcadianSDIMAX),
+    myInlineTextInput('uiAcadianECO','CEC Level 3 ecoregion code (blank = none):',
+               fvsRun$uiCustomRunOps$uiAcadianECO),
+    myInlineTextInput('uiAcadianJURIS','Jurisdiction (ME, NB, NS, PE, QC; blank = ME):',
+               fvsRun$uiCustomRunOps$uiAcadianJURIS)
   )
 }
